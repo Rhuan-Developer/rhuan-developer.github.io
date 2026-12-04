@@ -23,130 +23,226 @@
 <meta name="twitter:title" content="Rhuan · Apps Android, sites e backend com Supabase">
 <meta name="twitter:description" content="Apps Android com React Native e Expo, sites rápidos e backends seguros com Supabase.">
 <meta name="twitter:image" content="https://rhuan-developer.github.io/assets/og.jpg">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#06110b">
 
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
 <style>
   :root{
-    --bg:#0b1020; --bg2:#111829; --card:#151d31; --line:#243150; --text:#eef1f7; --muted:#9aa7c2;
-    --blue:#5aa9ff; --blue-d:#2f7fe0; --green:#2fca72; --pink:#e8679c; --yellow:#ffcc29;
-    --r:18px; --max:1120px;
+    --bg:#06110b; --s1:#0b1a12; --s2:#102419; --s3:#163122; --line:#1d3a2a; --line2:#29503a;
+    --text:#e9f5ee; --muted:#8eab9b; --dim:#5f7c6c;
+    --g:#34d17a; --g2:#9ef0c0; --g3:#1f9d58; --lime:#c6f36b; --pink:#ef77a8; --yellow:#ffcc29;
+    --r:20px; --max:1180px; --ease:cubic-bezier(.2,.8,.2,1);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  main{overflow-x:clip}
   a{color:inherit;text-decoration:none}
-  img{max-width:100%;display:block}
+  img{max-width:100%;height:auto;display:block}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  ::selection{background:var(--g);color:var(--bg)}
 
-  /* header */
-  header{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{font-weight:800;font-size:20px;letter-spacing:-.3px}
-  .logo span{color:var(--blue)}
-  .nav-links{display:flex;gap:28px;align-items:center}
-  .nav-links a{color:var(--muted);font-weight:500;font-size:15px}
-  .nav-links a:hover{color:var(--text)}
-  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-  .lang button{background:none;border:0;color:var(--muted);font:600 13px Inter,sans-serif;padding:6px 12px;cursor:pointer}
-  .lang button.on{background:var(--blue);color:#0b1020}
+  .grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:linear-gradient(var(--s1) 1px,transparent 1px),linear-gradient(90deg,var(--s1) 1px,transparent 1px);
+    background-size:64px 64px;opacity:.55}
 
-  /* hero */
-  .hero{padding:88px 0 72px}
-  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
-  .eyebrow{color:var(--blue);font-weight:600;font-size:15px;margin-bottom:14px}
-  h1{font-size:clamp(38px,5.4vw,60px);line-height:1.08;letter-spacing:-1.5px;font-weight:800}
-  h1 .hl{color:var(--blue)}
-  .lead{color:var(--muted);font-size:clamp(17px,1.6vw,19px);margin:22px 0 32px;max-width:560px}
-  .btns{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
-  .btn:hover{transform:translateY(-1px)}
-  .btn-primary{background:var(--blue);color:#0b1020}
-  .btn-primary:hover{background:#7bbcff}
-  .btn-ghost{border-color:var(--line);color:var(--text);background:var(--bg2)}
-  .btn-ghost:hover{border-color:var(--blue)}
-  .btn svg{width:18px;height:18px}
-  .photo{justify-self:center;width:min(320px,70vw);aspect-ratio:1;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;overflow:hidden;position:relative}
-  .photo img{width:100%;height:100%;object-fit:cover}
-  .photo .initial{font-size:120px;font-weight:800;color:var(--blue)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-  .chip{font-size:13px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--bg2)}
+  header{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  header.scrolled{background:rgba(6,17,11,.88);backdrop-filter:blur(12px);border-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.3px}
+  .logo i{width:30px;height:30px;border-radius:9px;background:var(--g);color:var(--bg);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:17px}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{color:var(--muted);font-weight:500;font-size:15px;position:relative}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--g);transition:width .3s var(--ease)}
+  .nav-links a:hover{color:var(--text)} .nav-links a:hover::after{width:100%}
+  .lang{display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden}
+  .lang button{background:none;border:0;color:var(--muted);font:700 12px Inter,sans-serif;padding:7px 12px;cursor:pointer;transition:.2s}
+  .lang button.on{background:var(--g);color:var(--bg)}
 
-  section{padding:72px 0}
-  .sec-head{margin-bottom:36px}
-  .sec-head h2{font-size:clamp(28px,3.2vw,38px);letter-spacing:-.8px;font-weight:800}
-  .sec-head p{color:var(--muted);margin-top:8px;font-size:17px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:14px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s,background .2s,border-color .2s,color .2s;font-family:inherit}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn-primary{background:var(--g);color:#04140b;box-shadow:0 6px 0 var(--g3)}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 9px 0 var(--g3)}
+  .btn-primary:active{transform:translateY(4px);box-shadow:0 2px 0 var(--g3)}
+  .btn-ghost{border-color:var(--line2);background:var(--s1);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--g);transform:translateY(-3px)}
 
-  /* projects */
-  .projects{display:grid;gap:28px}
-  .proj{display:grid;grid-template-columns:1.1fr .9fr;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:visible}
-  .proj:nth-child(even){grid-template-columns:.9fr 1.1fr}
-  .proj:nth-child(even) .proj-img{order:2;border-radius:0 var(--r) var(--r) 0}
-  .proj-img{border-radius:var(--r) 0 0 var(--r);overflow:hidden;background:#0d1326}
-  .proj-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
-  .proj-body{padding:34px 34px 32px;display:flex;flex-direction:column}
-  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;margin-bottom:10px}
-  .proj h3{font-size:28px;letter-spacing:-.5px;font-weight:800}
+  .hero{min-height:100vh;display:flex;align-items:center;padding:110px 0 40px;overflow-x:clip}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;width:100%}
+  .status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;background:var(--s1);font-size:13px;font-weight:600;color:var(--g2);margin-bottom:22px}
+  .status b{width:8px;height:8px;border-radius:50%;background:var(--g);animation:ping 2s infinite}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(52,209,122,.55)}80%,100%{box-shadow:0 0 0 12px rgba(52,209,122,0)}}
+  h1{font-size:clamp(40px,6vw,74px);line-height:1.04;letter-spacing:-2.4px;font-weight:900}
+  h1 .hl{color:var(--g)}
+  .typed{display:inline-block;border-right:3px solid var(--g);padding-right:4px;animation:caret 1s steps(1) infinite}
+  @keyframes caret{50%{border-color:transparent}}
+  .lead{color:var(--muted);font-size:clamp(17px,1.6vw,19px);margin:24px 0 34px;max-width:560px}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+
+  .stage{perspective:1200px;display:grid;place-items:center;position:relative;height:clamp(440px,52vw,600px)}
+  .card3d{position:relative;width:min(390px,80vw);aspect-ratio:4/5;transform-style:preserve-3d;transition:transform .15s linear}
+  .plate{position:absolute;inset:0;border-radius:32px;background:var(--g)}
+  .plate::before{content:"";position:absolute;inset:16px;border-radius:22px;border:2px dashed rgba(4,20,11,.28)}
+  .plate2{position:absolute;top:-20px;left:-20px;width:88%;height:70%;border-radius:32px;background:var(--s3);border:1px solid var(--line2);transform:translateZ(-60px)}
+  .me{position:absolute;left:50%;bottom:0;width:67%;height:auto;max-width:none;transform:translateX(-50%) translateZ(70px);pointer-events:none;filter:drop-shadow(0 26px 26px rgba(0,0,0,.45));border-radius:0 0 32px 32px}
+  .float{position:absolute;display:flex;align-items:center;gap:9px;padding:11px 15px;border-radius:14px;background:var(--s1);border:1px solid var(--line2);font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+  .float span{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:900;color:var(--bg)}
+  .f1{top:8%;left:-14%;transform:translateZ(130px);animation:bob 5s ease-in-out infinite}
+  .f2{top:44%;right:-16%;transform:translateZ(170px);animation:bob 6s ease-in-out -2s infinite}
+  .f3{bottom:9%;left:-18%;transform:translateZ(110px);animation:bob 5.5s ease-in-out -1s infinite}
+  @keyframes bob{50%{translate:0 -12px}}
+
+  .marquee{border-block:1px solid var(--line);background:var(--s1);overflow:hidden;padding:18px 0}
+  .track{display:flex;width:max-content;animation:scroll 34s linear infinite}
+  .track span{font-weight:800;font-size:20px;color:var(--dim);display:flex;align-items:center;gap:46px;padding-right:46px;white-space:nowrap}
+  .track span::after{content:"✦";color:var(--g);font-size:14px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  section{padding:110px 0}
+  .kicker{font-family:"JetBrains Mono",monospace;color:var(--g);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .kicker::before{content:"";width:22px;height:2px;background:var(--g)}
+  h2{font-size:clamp(32px,4vw,50px);letter-spacing:-1.4px;font-weight:900;line-height:1.08}
+  .sub{color:var(--muted);margin-top:12px;font-size:18px;max-width:640px}
+  .head{margin-bottom:54px}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .stat{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px}
+  .stat b{display:block;font-size:clamp(36px,4vw,50px);font-weight:900;letter-spacing:-1.5px;color:var(--g)}
+  .stat p{color:var(--muted);font-size:15px;margin-top:4px}
+
+  .ring-wrap{perspective:1400px;height:clamp(500px,52vw,640px);display:grid;place-items:center;position:relative;overflow:hidden}
+  .ring{position:relative;width:220px;height:456px;transform-style:preserve-3d;animation:spin 30s linear infinite}
+  .ring-wrap:hover .ring{animation-play-state:paused}
+  @keyframes spin{from{transform:rotateX(-6deg) rotateY(0)}to{transform:rotateX(-6deg) rotateY(-360deg)}}
+  .ph{position:absolute;inset:0;border-radius:34px;background:#0a0f0c;border:7px solid #1c2a22;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+  .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .ph::after{content:"";position:absolute;top:9px;left:50%;width:12px;height:12px;border-radius:50%;background:#000;transform:translateX(-50%)}
+  .ring-floor{position:absolute;bottom:3%;width:min(760px,92%);height:90px;border-radius:50%;border:2px solid var(--line2);transform:rotateX(78deg)}
+  .ring-legend{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:14px;font-weight:600}
+  .ring-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+
+  .projects{display:grid;grid-template-columns:minmax(0,1fr);gap:34px}
+  .proj>*{min-width:0}
+  .proj{display:grid;grid-template-columns:1.15fr .85fr;background:var(--s1);border:1px solid var(--line);border-radius:28px;position:relative}
+  .proj:nth-child(even){grid-template-columns:.85fr 1.15fr}
+  .proj:nth-child(even) .pimg{order:2}
+  .pimg{padding:18px;perspective:1000px}
+  .tilt{border-radius:20px;overflow:hidden;transform-style:preserve-3d;transition:transform .2s ease-out;border:1px solid var(--line2)}
+  .tilt img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .pbody{padding:38px 38px 36px 20px;display:flex;flex-direction:column}
+  .proj:nth-child(even) .pbody{padding:38px 20px 36px 38px}
+  .num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--dim);font-weight:700}
+  .tag{display:inline-flex;align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:6px 10px;border-radius:8px;margin:12px 0 14px}
+  .proj h3{font-size:34px;letter-spacing:-1px;font-weight:900}
   .proj p{color:var(--muted);margin:10px 0 16px}
-  .proj ul{list-style:none;display:grid;gap:7px;margin-bottom:20px}
-  .proj li{color:#c9d2e6;font-size:15px;padding-left:20px;position:relative}
-  .proj li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.5}
-  .stack{font-size:13px;color:var(--muted);margin-bottom:22px}
+  .proj ul{list-style:none;display:grid;gap:9px;margin-bottom:20px}
+  .proj li{color:#cfe2d6;font-size:15px;padding-left:26px;position:relative}
+  .proj li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:4px;background:var(--s3);border:1px solid var(--line2)}
+  .proj li::after{content:"";position:absolute;left:4px;top:9px;width:6px;height:6px;border-radius:2px;background:var(--g)}
+  .stack{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:26px}
+  .stack span{font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line2);padding:5px 9px;border-radius:8px}
   .access{position:relative;margin-top:auto;align-self:flex-start}
-  .menu{position:absolute;left:0;bottom:calc(100% + 8px);min-width:300px;white-space:nowrap;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.45);display:none;z-index:5}
-  .access.open .menu{display:block}
-  .menu a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;font-weight:600;font-size:15px}
-  .menu a:hover{background:var(--card)}
-  .menu a small{margin-left:auto;color:var(--muted);font-weight:500;font-size:12px}
-  .menu svg{width:18px;height:18px;flex:none}
-  .soon{color:var(--muted);font-size:14px;font-weight:500}
+  .access .chev{transition:transform .25s}
+  .access.open .chev{transform:rotate(180deg)}
+  .menu{position:absolute;left:0;bottom:calc(100% + 14px);min-width:300px;white-space:nowrap;background:var(--s2);border:1px solid var(--line2);border-radius:16px;padding:7px;box-shadow:0 22px 50px rgba(0,0,0,.55);z-index:6;
+    opacity:0;visibility:hidden;transform:perspective(600px) translateY(10px) rotateX(-14deg);transform-origin:bottom left;transition:.28s var(--ease)}
+  .access.open .menu{opacity:1;visibility:visible;transform:none}
+  .menu a{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:11px;font-weight:700;font-size:15px;transition:background .15s}
+  .menu a:hover{background:var(--s3)}
+  .menu a small{margin-left:auto;color:var(--muted);font-weight:600;font-size:12px}
+  .menu svg{width:19px;height:19px;flex:none;color:var(--g)}
 
-  /* services */
-  .services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  .svc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column}
-  .svc .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--line);margin-bottom:18px;color:var(--blue)}
-  .svc .ic svg{width:22px;height:22px}
-  .svc h3{font-size:18px;font-weight:700;margin-bottom:8px}
-  .svc p{color:var(--muted);font-size:15px;flex:1}
-  .svc .price{margin-top:18px;font-size:14px;color:var(--muted)}
-  .svc .price b{color:var(--text);font-size:18px}
+  .services{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .flip{perspective:1100px;height:400px;cursor:pointer;outline:none}
+  .flip-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s var(--ease)}
+  .flip:hover .flip-in,.flip:focus-within .flip-in,.flip.on .flip-in{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;border-radius:var(--r);padding:26px;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+  .front{background:var(--s1)}
+  .back{background:var(--g);color:#04140b;transform:rotateY(180deg);border-color:var(--g)}
+  .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--s3);border:1px solid var(--line2);color:var(--g);margin-bottom:22px}
+  .ic svg{width:26px;height:26px}
+  .front h3{font-size:21px;font-weight:800;letter-spacing:-.4px;margin-bottom:10px}
+  .front p{color:var(--muted);font-size:15px;flex:1}
+  .price{font-size:14px;color:var(--muted);margin-top:16px} .price b{color:var(--text);font-size:24px;font-weight:900;margin-left:6px}
+  .hint{font-size:12px;color:var(--dim);margin-top:10px;font-weight:600}
+  .back h3{font-size:19px;font-weight:900;margin-bottom:14px}
+  .back ul{list-style:none;display:grid;gap:9px;font-size:14.5px;font-weight:600;flex:1;align-content:start}
+  .back li{padding-left:22px;position:relative} .back li::before{content:"✓";position:absolute;left:0;font-weight:900}
+  .back .btn{background:#04140b;color:var(--g);justify-content:center;padding:14px 16px}
+  .back .btn:hover{transform:translateY(-2px)}
 
-  /* contact */
-  .contact{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:48px;text-align:center}
-  .contact h2{font-size:clamp(28px,3.2vw,38px);font-weight:800;letter-spacing:-.8px}
-  .contact p{color:var(--muted);margin:10px auto 28px;max-width:520px;font-size:17px}
-  .contact .btns{justify-content:center}
-  .modal{position:fixed;inset:0;background:rgba(5,8,18,.86);display:none;place-items:center;z-index:50;padding:24px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:30px;position:relative;overflow:hidden}
+  .step .n{font-size:76px;font-weight:900;line-height:1;color:var(--s2);-webkit-text-stroke:1.5px var(--line2);margin-bottom:10px}
+  .step h3{font-size:20px;font-weight:800;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:15px}
+  .step .bar{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--g);transition:width 1.1s var(--ease) .3s}
+  .step.in .bar{width:100%}
+
+  .cta{background:var(--g);color:#04140b;border-radius:32px;padding:64px 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+  .cta::after{content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;border:44px solid rgba(4,20,11,.08)}
+  .cta h2{color:#04140b}
+  .cta p{font-size:18px;margin-top:12px;font-weight:500;max-width:520px}
+  .cta .btns{justify-content:flex-end;position:relative;z-index:1}
+  .btn-dark{background:#04140b;color:var(--g)} .btn-dark:hover{transform:translateY(-3px)}
+  .btn-line{border-color:#04140b;color:#04140b;background:transparent;padding:14px} .btn-line:hover{background:#04140b;color:var(--g);transform:translateY(-3px)}
+  footer{color:var(--dim);font-size:14px;padding:46px 0 54px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:110px}
+  footer a{color:var(--muted)} footer a:hover{color:var(--g)}
+
+  .rv{opacity:0;transform:perspective(900px) translateY(40px) rotateX(10deg);transform-origin:top;transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+  .modal{position:fixed;inset:0;background:rgba(3,10,6,.92);display:none;place-items:center;z-index:60;padding:24px}
   .modal.on{display:grid}
-  .modal video{max-height:86vh;max-width:min(92vw,460px);border-radius:28px;border:2px solid var(--line);background:#000}
-  .modal .x{position:absolute;top:18px;right:22px;background:var(--card);border:1px solid var(--line);color:var(--text);width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer}
-  footer{color:var(--muted);font-size:14px;text-align:center;padding:40px 0 48px}
+  .modal video{max-height:86vh;max-width:min(92vw,440px);border-radius:30px;border:6px solid #1c2a22;background:#000}
+  .modal .x{position:absolute;top:18px;right:22px;background:var(--s2);border:1px solid var(--line2);color:var(--text);width:46px;height:46px;border-radius:50%;font-size:24px;cursor:pointer}
+  .totop{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:14px;background:var(--s2);border:1px solid var(--line2);color:var(--g);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s;z-index:25}
+  .totop.on{opacity:1;pointer-events:auto} .totop svg{width:22px;height:22px}
 
-  @media (max-width:900px){
-    .hero{padding:56px 0 40px}
-    .hero-grid{grid-template-columns:1fr;gap:36px}
-    .photo{order:-1;width:180px}
-    .photo .initial{font-size:72px}
-    .proj,.proj:nth-child(even){grid-template-columns:1fr}
-    .proj-img,.proj:nth-child(even) .proj-img{order:0;border-radius:var(--r) var(--r) 0 0}
-    .proj-body{padding:24px}
+  @media (max-width:980px){
+    .hero{min-height:auto;padding:96px 0 30px}
+    .hero-grid{grid-template-columns:1fr;gap:10px}
+    .stage{order:-1;height:420px}
+    .card3d{width:260px}
+    .f1{left:-12%} .f2{right:-12%} .f3{left:-12%}
+    .stats{grid-template-columns:1fr 1fr}
+    .proj,.proj:nth-child(even){grid-template-columns:minmax(0,1fr)}
+    .proj:nth-child(even) .pimg{order:0}
+    .pbody,.proj:nth-child(even) .pbody{padding:10px 26px 30px}
     .services{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr}
+    .cta{grid-template-columns:1fr;padding:44px 26px}
+    .cta .btns{justify-content:flex-start}
     .nav-links a{display:none}
-    .contact{padding:32px 20px}
+    section{padding:80px 0}
   }
-  @media (max-width:560px){ .services{grid-template-columns:1fr} }
+  @media (max-width:600px){
+    .services{grid-template-columns:1fr}
+    .flip{height:320px}
+    .ring{width:160px;height:332px}
+    .ring-wrap{height:470px}
+    .float{font-size:12px;padding:8px 11px}
+    .menu{min-width:270px}
+    h1{letter-spacing:-1.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rv{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
+<div class="grid-bg"></div>
 
-<header>
+<header id="hdr">
   <div class="wrap nav">
-    <a href="#" class="logo">Rhuan<span>.</span></a>
+    <a href="#" class="logo"><i>R</i>Rhuan</a>
     <nav class="nav-links">
       <a href="#projetos" data-i18n="nav.projects">Projetos</a>
       <a href="#servicos" data-i18n="nav.services">Serviços</a>
@@ -163,271 +259,378 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow" data-i18n="hero.eyebrow">Desenvolvedor mobile e web</p>
-        <h1 data-i18n-html="hero.title">Apps Android, sites e <span class="hl">backends seguros</span> com Supabase.</h1>
-        <p class="lead" data-i18n="hero.lead">Sou o Rhuan. Crio apps do zero com React Native e Expo, sites rápidos feitos à mão e backends com Row Level Security. Meus projetos estão em uso real.</p>
-        <div class="btns">
-          <a class="btn btn-primary" href="#projetos" data-i18n="hero.cta1">Ver projetos</a>
-          <a class="btn btn-ghost js-fiverr" href="#" target="_blank" rel="noopener" data-i18n="hero.cta2">Contratar no Fiverr</a>
-        </div>
-        <div class="chips">
-          <span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">TypeScript</span>
-          <span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">HTML · CSS · JS</span>
+        <div class="status rv"><b></b><span data-i18n="hero.status">Disponível para novos projetos</span></div>
+        <h1 class="rv d1"><span data-i18n="hero.t1">Eu crio</span><br><span class="hl typed" id="typed">apps Android</span><br><span data-i18n="hero.t2">que funcionam de verdade.</span></h1>
+        <p class="lead rv d2" data-i18n="hero.lead">Sou o Rhuan. Desenvolvo do zero com React Native e Expo, faço sites rápidos à mão e protejo os dados com Supabase e Row Level Security. Meus projetos estão em uso real.</p>
+        <div class="btns rv d3">
+          <a class="btn btn-primary" href="#projetos"><span data-i18n="hero.cta1">Ver projetos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+          <a class="btn btn-ghost" href="#servicos" data-i18n="hero.cta2">Ver serviços</a>
         </div>
       </div>
-      <div class="photo" id="photo"><span class="initial">R</span></div>
+      <div class="stage" id="stage">
+        <div class="card3d" id="card3d">
+          <div class="plate2"></div>
+          <div class="plate"></div>
+          <img class="me" src="assets/rhuan.webp" alt="Foto do Rhuan" width="816" height="1694">
+          <div class="float f1"><span style="background:#61dafb">⚛</span>React Native</div>
+          <div class="float f2"><span style="background:var(--g)">⚡</span>Supabase</div>
+          <div class="float f3"><span style="background:var(--lime)">▲</span>Expo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+  <section style="padding-bottom:30px">
+    <div class="wrap stats">
+      <div class="stat rv"><b data-count="3">0</b><p data-i18n="st.1">projetos em uso real</p></div>
+      <div class="stat rv d1"><b data-count="100" data-suffix="%">0</b><p data-i18n="st.2">das tabelas com RLS</p></div>
+      <div class="stat rv d2"><b data-count="80">0</b><p data-i18n="st.3">checagens de segurança no Checa Aí</p></div>
+      <div class="stat rv d3"><b data-count="27">0</b><p data-i18n="st.4">migrations no FinanceR</p></div>
+    </div>
+  </section>
+
+  <section style="padding-top:70px;padding-bottom:60px">
+    <div class="wrap">
+      <div class="head rv" style="text-align:center;margin-bottom:0">
+        <div class="kicker" style="justify-content:center" data-i18n="ring.k">Telas reais</div>
+        <h2 data-i18n="ring.t">Nada de tela inventada.</h2>
+        <p class="sub" style="margin-inline:auto" data-i18n="ring.s">Estas são telas dos meus apps funcionando. Passe o mouse para pausar.</p>
+      </div>
+      <div class="ring-wrap"><div class="ring" id="ring"></div><div class="ring-floor"></div></div>
+      <div class="ring-legend"><span><i style="background:var(--g)"></i>FinanceR</span><span><i style="background:var(--pink)"></i>Laurex</span><span><i style="background:var(--yellow)"></i>Checa Aí</span></div>
     </div>
   </section>
 
   <section id="projetos">
     <div class="wrap">
-      <div class="sec-head">
-        <h2 data-i18n="proj.title">Projetos</h2>
-        <p data-i18n="proj.sub">Três projetos feitos do zero, todos em uso real.</p>
+      <div class="head rv">
+        <div class="kicker" data-i18n="proj.k">Projetos</div>
+        <h2 data-i18n="proj.t">Feitos do zero. Em uso real.</h2>
+        <p class="sub" data-i18n="proj.s">Clique em Acessar para abrir o site, ver o vídeo ou baixar o app.</p>
       </div>
       <div class="projects">
-
-        <article class="proj">
-          <div class="proj-img"><img src="assets/financer.jpg" alt="Telas do app FinanceR" width="1600" height="1000" loading="lazy"></div>
-          <div class="proj-body">
-            <span class="tag" style="color:var(--green)" data-i18n="fin.tag">App Android · Finanças</span>
+        <article class="proj rv">
+          <div class="pimg"><div class="tilt"><img src="assets/financer.jpg" alt="Telas do app FinanceR" width="1600" height="1000" loading="lazy"></div></div>
+          <div class="pbody">
+            <span class="num">01</span>
+            <span class="tag" style="background:rgba(52,209,122,.12);color:var(--g)" data-i18n="fin.tag">App Android · Finanças</span>
             <h3>FinanceR</h3>
             <p data-i18n="fin.desc">App de finanças pessoais com contas, extrato, transferências e empréstimos com seis formas de juros.</p>
-            <ul>
-              <li data-i18n="fin.l1">Empréstimos entre usuários, negociados por proposta e contraproposta</li>
-              <li data-i18n="fin.l2">Regras de dinheiro dentro do banco, com RLS em todas as tabelas</li>
-              <li data-i18n="fin.l3">Notificações push e atualização sem reinstalar</li>
-            </ul>
-            <p class="stack">React Native · Expo · TypeScript · Supabase · EAS</p>
+            <ul><li data-i18n="fin.l1">Empréstimos entre usuários, negociados por proposta e contraproposta</li><li data-i18n="fin.l2">Regras de dinheiro dentro do banco, com RLS em todas as tabelas</li><li data-i18n="fin.l3">Notificações push e atualização sem reinstalar</li></ul>
+            <div class="stack"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Supabase</span><span>EAS</span></div>
             <div class="access" data-project="financer"></div>
           </div>
         </article>
-
-        <article class="proj">
-          <div class="proj-img"><img src="assets/laurex.jpg" alt="Telas do app Laurex" width="1600" height="1000" loading="lazy"></div>
-          <div class="proj-body">
-            <span class="tag" style="color:var(--pink)" data-i18n="lau.tag">App Android · Organização</span>
+        <article class="proj rv">
+          <div class="pimg"><div class="tilt"><img src="assets/laurex.jpg" alt="Telas do app Laurex" width="1600" height="1000" loading="lazy"></div></div>
+          <div class="pbody">
+            <span class="num">02</span>
+            <span class="tag" style="background:rgba(239,119,168,.12);color:var(--pink)" data-i18n="lau.tag">App Android · Organização</span>
             <h3>Laurex</h3>
             <p data-i18n="lau.desc">App de organização pessoal que junta numa tela só o que a pessoa precisa fazer hoje.</p>
-            <ul>
-              <li data-i18n="lau.l1">Tarefas com lembretes, rotinas, listas e metas com sequência de dias</li>
-              <li data-i18n="lau.l2">Foco do dia, resumo da noite e diário com humor</li>
-              <li data-i18n="lau.l3">Testes de banco em cada migration e monitoramento de erros</li>
-            </ul>
-            <p class="stack">React Native · Expo · TypeScript · Supabase · Sentry</p>
+            <ul><li data-i18n="lau.l1">Tarefas com lembretes, rotinas, listas e metas com sequência de dias</li><li data-i18n="lau.l2">Foco do dia, resumo da noite e diário com humor</li><li data-i18n="lau.l3">Testes de banco em cada migration e monitoramento de erros</li></ul>
+            <div class="stack"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Supabase</span><span>Sentry</span></div>
             <div class="access" data-project="laurex"></div>
           </div>
         </article>
-
-        <article class="proj">
-          <div class="proj-img"><img src="assets/checa.jpg" alt="Site do jogo Checa Aí no computador e no celular" width="1600" height="1000" loading="lazy"></div>
-          <div class="proj-body">
-            <span class="tag" style="color:var(--yellow)" data-i18n="chk.tag">Site · Jogo educativo</span>
+        <article class="proj rv">
+          <div class="pimg"><div class="tilt"><img src="assets/checa.jpg" alt="Site do jogo Checa Aí no computador e no celular" width="1600" height="1000" loading="lazy"></div></div>
+          <div class="pbody">
+            <span class="num">03</span>
+            <span class="tag" style="background:rgba(255,204,41,.12);color:var(--yellow)" data-i18n="chk.tag">Site · Jogo educativo</span>
             <h3>Checa Aí</h3>
             <p data-i18n="chk.desc">Jogo web que ensina a identificar notícias falsas, feito sozinho para uma mostra de cibersegurança.</p>
-            <ul>
-              <li data-i18n="chk.l1">Missões de investigação com pistas, sinais suspeitos e veredito</li>
-              <li data-i18n="chk.l2">Ranking do dia no Supabase, testado com 80 checagens de segurança</li>
-              <li data-i18n="chk.l3">Simulador de boatos e modo telão para projetor</li>
-            </ul>
-            <p class="stack">HTML · CSS · JavaScript · Supabase · GitHub Pages</p>
+            <ul><li data-i18n="chk.l1">Missões de investigação com pistas, sinais suspeitos e veredito</li><li data-i18n="chk.l2">Ranking do dia no Supabase, testado com 80 checagens de segurança</li><li data-i18n="chk.l3">Simulador de boatos e modo telão para projetor</li></ul>
+            <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Supabase</span><span>GitHub Pages</span></div>
             <div class="access" data-project="checa"></div>
           </div>
         </article>
-
       </div>
     </div>
   </section>
 
   <section id="servicos">
     <div class="wrap">
-      <div class="sec-head">
-        <h2 data-i18n="svc.title">Serviços</h2>
-        <p data-i18n="svc.sub">Contratação e pagamento pelo Fiverr, com segurança para os dois lados.</p>
+      <div class="head rv">
+        <div class="kicker" data-i18n="svc.k">Serviços</div>
+        <h2 data-i18n="svc.t">Escolha o que você precisa.</h2>
+        <p class="sub" data-i18n="svc.s">Passe o mouse ou toque no cartão para ver o que está incluído. A contratação e o pagamento são pelo Fiverr, com segurança para os dois lados.</p>
       </div>
-      <div class="services">
-        <a class="svc js-fiverr" href="#" target="_blank" rel="noopener">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
-          <h3 data-i18n="svc.app.t">App Android completo</h3>
-          <p data-i18n="svc.app.d">Do zero, com login, banco de dados, notificações e APK pronto.</p>
-          <div class="price"><span data-i18n="svc.from">a partir de</span> <b>US$ 100</b></div>
-        </a>
-        <a class="svc js-fiverr" href="#" target="_blank" rel="noopener">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/></svg></div>
-          <h3 data-i18n="svc.web.t">Site e landing page</h3>
-          <p data-i18n="svc.web.d">Rápido, responsivo e feito à mão, com formulário ou banco se precisar.</p>
-          <div class="price"><span data-i18n="svc.from">a partir de</span> <b>US$ 80</b></div>
-        </a>
-        <a class="svc js-fiverr" href="#" target="_blank" rel="noopener">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
-          <h3 data-i18n="svc.supa.t">Backend no Supabase</h3>
-          <p data-i18n="svc.supa.d">Tabelas, login e RLS para cada usuário ver só os próprios dados.</p>
-          <div class="price"><span data-i18n="svc.from">a partir de</span> <b>US$ 25</b></div>
-        </a>
-        <a class="svc js-fiverr" href="#" target="_blank" rel="noopener">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.1-.4-.4-2.1z"/></svg></div>
-          <h3 data-i18n="svc.bug.t">Correção de bugs</h3>
-          <p data-i18n="svc.bug.d">Travamentos, telas quebradas e erros de build em React Native e Expo.</p>
-          <div class="price"><span data-i18n="svc.from">a partir de</span> <b>US$ 20</b></div>
-        </a>
+      <div class="services" id="services"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="head rv">
+        <div class="kicker" data-i18n="pr.k">Como funciona</div>
+        <h2 data-i18n="pr.t">Simples, do pedido à entrega.</h2>
+      </div>
+      <div class="steps">
+        <div class="step rv"><div class="n">01</div><h3 data-i18n="pr.1t">Você conta a ideia</h3><p data-i18n="pr.1d">Me chama no Fiverr e a gente combina telas, funções e prazo antes de começar.</p><div class="bar"></div></div>
+        <div class="step rv d1"><div class="n">02</div><h3 data-i18n="pr.2t">Eu construo e testo</h3><p data-i18n="pr.2d">Desenvolvo com código limpo, testo cada parte e te mostro o progresso.</p><div class="bar"></div></div>
+        <div class="step rv d2"><div class="n">03</div><h3 data-i18n="pr.3t">Você recebe pronto</h3><p data-i18n="pr.3d">App, site ou backend funcionando, com o código completo e o passo a passo.</p><div class="bar"></div></div>
       </div>
     </div>
   </section>
 
-  <section id="contato">
+  <section id="contato" style="padding-top:30px;padding-bottom:0">
     <div class="wrap">
-      <div class="contact">
-        <h2 data-i18n="ct.title">Vamos tirar sua ideia do papel?</h2>
-        <p data-i18n="ct.sub">Me chame pelo Fiverr ou me encontre nas redes.</p>
-        <div class="btns" id="socials"></div>
+      <div class="cta rv">
+        <div><h2 data-i18n="ct.t">Vamos tirar sua ideia do papel?</h2><p data-i18n="ct.s">Me mande uma mensagem pelo Fiverr. Respondo rápido, em português ou inglês.</p></div>
+        <div class="btns" id="ctaBtns"></div>
       </div>
+      <footer><span>© <span id="year">2026</span> Rhuan</span><span id="foot"></span></footer>
     </div>
   </section>
 </main>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Vídeo"><button class="x" aria-label="Fechar">×</button><video id="mvideo" controls playsinline muted></video></div>
-
-<footer><span>© <span id="year">2026</span> Rhuan</span></footer>
+<a href="#" class="totop" id="totop" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
 <script>
 /* ===== Links: para mudar ou acrescentar, edite só aqui. Link vazio = botão não aparece. ===== */
 const LINKS = {
   fiverr:    'https://www.fiverr.com/rhuan_david',
+  contact:   'https://www.fiverr.com/inbox/rhuan_david',
   github:    'https://github.com/Rhuan-Developer',
-  linkedin:  '',
-  instagram: '',
-  photo:     'assets/rhuan.jpg',
+  linkedin:  'https://www.linkedin.com/in/rhuan-dev/',
+  instagram: 'https://www.instagram.com/rhuan_dev',
+  gigs: {
+    app:  'https://www.fiverr.com/rhuan_david/build-your-android-app-with-react-native-expo-and-supabase',
+    web:  'https://www.fiverr.com/rhuan_david/build-a-fast-responsive-website-or-landing-page',
+    supa: 'https://www.fiverr.com/rhuan_david/set-up-or-fix-your-supabase-database-auth-and-rls-security',
+    bug:  'https://www.fiverr.com/rhuan_david/fix-bugs-in-your-react-native-or-expo-app'
+  },
   projects: {
-    financer: { site: 'https://financer-app.expo.app', apk: 'https://github.com/Rhuan-Developer/financer-releases/releases/latest/download/FinanceR.apk', apkSize: '109 MB', video: 'assets/financer-demo.mp4' },
+    financer: { site: 'https://financer-app.expo.app', video: 'assets/financer-demo.mp4', apk: 'https://github.com/Rhuan-Developer/financer-releases/releases/latest/download/FinanceR.apk', apkSize: '109 MB' },
     laurex:   { video: 'assets/laurex-demo.mp4' },
     checa:    { play: 'https://rhuan-developer.github.io/checa-ai/' }
   }
 };
+const SCREENS = [['fin1','g'],['lau1','p'],['checa','y'],['fin4','g'],['lau3','p'],['fin2','g'],['lau4','p']];
 
 const I18N = {
   pt: {
     'nav.projects':'Projetos','nav.services':'Serviços','nav.contact':'Contato',
-    'hero.eyebrow':'Desenvolvedor mobile e web',
-    'hero.title':'Apps Android, sites e <span class="hl">backends seguros</span> com Supabase.',
-    'hero.lead':'Sou o Rhuan. Crio apps do zero com React Native e Expo, sites rápidos feitos à mão e backends com Row Level Security. Meus projetos estão em uso real.',
-    'hero.cta1':'Ver projetos','hero.cta2':'Contratar no Fiverr',
-    'proj.title':'Projetos','proj.sub':'Três projetos feitos do zero, todos em uso real.',
+    'hero.status':'Disponível para novos projetos','hero.t1':'Eu crio','hero.t2':'que funcionam de verdade.',
+    'typed':['apps Android','sites rápidos','backends seguros'],
+    'hero.lead':'Sou o Rhuan. Desenvolvo do zero com React Native e Expo, faço sites rápidos à mão e protejo os dados com Supabase e Row Level Security. Meus projetos estão em uso real.',
+    'hero.cta1':'Ver projetos','hero.cta2':'Ver serviços',
+    'st.1':'projetos em uso real','st.2':'das tabelas com RLS','st.3':'checagens de segurança no Checa Aí','st.4':'migrations no FinanceR',
+    'ring.k':'Telas reais','ring.t':'Nada de tela inventada.','ring.s':'Estas são telas dos meus apps funcionando. Passe o mouse para pausar.',
+    'proj.k':'Projetos','proj.t':'Feitos do zero. Em uso real.','proj.s':'Clique em Acessar para abrir o site, ver o vídeo ou baixar o app.',
     'fin.tag':'App Android · Finanças','fin.desc':'App de finanças pessoais com contas, extrato, transferências e empréstimos com seis formas de juros.',
     'fin.l1':'Empréstimos entre usuários, negociados por proposta e contraproposta','fin.l2':'Regras de dinheiro dentro do banco, com RLS em todas as tabelas','fin.l3':'Notificações push e atualização sem reinstalar',
     'lau.tag':'App Android · Organização','lau.desc':'App de organização pessoal que junta numa tela só o que a pessoa precisa fazer hoje.',
     'lau.l1':'Tarefas com lembretes, rotinas, listas e metas com sequência de dias','lau.l2':'Foco do dia, resumo da noite e diário com humor','lau.l3':'Testes de banco em cada migration e monitoramento de erros',
     'chk.tag':'Site · Jogo educativo','chk.desc':'Jogo web que ensina a identificar notícias falsas, feito sozinho para uma mostra de cibersegurança.',
     'chk.l1':'Missões de investigação com pistas, sinais suspeitos e veredito','chk.l2':'Ranking do dia no Supabase, testado com 80 checagens de segurança','chk.l3':'Simulador de boatos e modo telão para projetor',
-    'svc.title':'Serviços','svc.sub':'Contratação e pagamento pelo Fiverr, com segurança para os dois lados.','svc.from':'a partir de',
-    'svc.app.t':'App Android completo','svc.app.d':'Do zero, com login, banco de dados, notificações e APK pronto.',
-    'svc.web.t':'Site e landing page','svc.web.d':'Rápido, responsivo e feito à mão, com formulário ou banco se precisar.',
-    'svc.supa.t':'Backend no Supabase','svc.supa.d':'Tabelas, login e RLS para cada usuário ver só os próprios dados.',
-    'svc.bug.t':'Correção de bugs','svc.bug.d':'Travamentos, telas quebradas e erros de build em React Native e Expo.',
-    'ct.title':'Vamos tirar sua ideia do papel?','ct.sub':'Me chame pelo Fiverr ou me encontre nas redes.',
-    'acc.open':'Acessar','acc.site':'Abrir site','acc.apk':'Baixar APK','acc.play':'Jogar agora','acc.soon':'Link em breve','acc.video':'Ver o app funcionando'
+    'svc.k':'Serviços','svc.t':'Escolha o que você precisa.','svc.s':'Passe o mouse ou toque no cartão para ver o que está incluído. A contratação e o pagamento são pelo Fiverr, com segurança para os dois lados.',
+    'svc.from':'a partir de','svc.hint':'Toque ou passe o mouse','svc.go':'Ver no Fiverr',
+    'svc':[
+      {k:'app',t:'App Android completo',d:'Do zero, com login, banco de dados, notificações e APK pronto para instalar.',p:'US$ 100',inc:['Telas planejadas com você','Login e banco no Supabase','Notificações push','Código completo e APK']},
+      {k:'web',t:'Site e landing page',d:'Rápido, responsivo e feito à mão, com formulário ou banco de dados se precisar.',p:'US$ 80',inc:['Funciona no celular e no PC','Formulário de contato','Hospedagem configurada','Prévia de link nas redes']},
+      {k:'supa',t:'Backend no Supabase',d:'Tabelas, login e RLS para cada usuário ver só os próprios dados.',p:'US$ 25',inc:['Revisão de segurança (RLS)','Tabelas e relações','Funções SQL','SQL pronto e comentado']},
+      {k:'bug',t:'Correção de bugs',d:'Travamentos, telas quebradas, erros de build e de atualização em React Native e Expo.',p:'US$ 20',inc:['Encontro a causa do erro','Corrijo e testo','Explico o que estava errado','Entrega em até 2 dias']}
+    ],
+    'pr.k':'Como funciona','pr.t':'Simples, do pedido à entrega.',
+    'pr.1t':'Você conta a ideia','pr.1d':'Me chama no Fiverr e a gente combina telas, funções e prazo antes de começar.',
+    'pr.2t':'Eu construo e testo','pr.2d':'Desenvolvo com código limpo, testo cada parte e te mostro o progresso.',
+    'pr.3t':'Você recebe pronto','pr.3d':'App, site ou backend funcionando, com o código completo e o passo a passo.',
+    'ct.t':'Vamos tirar sua ideia do papel?','ct.s':'Me mande uma mensagem pelo Fiverr. Respondo rápido, em português ou inglês.','ct.msg':'Mandar mensagem',
+    'acc.open':'Acessar','acc.site':'Abrir o site','acc.apk':'Baixar APK','acc.play':'Jogar agora','acc.video':'Ver o app funcionando','acc.soon':'Link em breve'
   },
   en: {
     'nav.projects':'Projects','nav.services':'Services','nav.contact':'Contact',
-    'hero.eyebrow':'Mobile and web developer',
-    'hero.title':'Android apps, websites and <span class="hl">secure backends</span> with Supabase.',
-    'hero.lead':"I'm Rhuan. I build apps from scratch with React Native and Expo, fast hand-coded websites and backends with Row Level Security. My projects are in real use.",
-    'hero.cta1':'See projects','hero.cta2':'Hire me on Fiverr',
-    'proj.title':'Projects','proj.sub':'Three projects built from scratch, all in real use.',
+    'hero.status':'Available for new projects','hero.t1':'I build','hero.t2':'that actually work.',
+    'typed':['Android apps','fast websites','secure backends'],
+    'hero.lead':"I'm Rhuan. I build from scratch with React Native and Expo, hand-code fast websites and protect data with Supabase and Row Level Security. My projects are in real use.",
+    'hero.cta1':'See projects','hero.cta2':'See services',
+    'st.1':'projects in real use','st.2':'of tables with RLS','st.3':'security checks in Checa Aí','st.4':'migrations in FinanceR',
+    'ring.k':'Real screens','ring.t':'No made-up screens.','ring.s':'These are real screens from my apps. Hover to pause.',
+    'proj.k':'Projects','proj.t':'Built from scratch. In real use.','proj.s':'Click Open to visit the site, watch the video or download the app.',
     'fin.tag':'Android app · Finance','fin.desc':'Personal finance app with accounts, statements, transfers and loans with six interest models.',
     'fin.l1':'Peer-to-peer loans, negotiated through offers and counteroffers','fin.l2':'Money rules inside the database, with RLS on every table','fin.l3':'Push notifications and updates without reinstalling',
     'lau.tag':'Android app · Productivity','lau.desc':'Personal organizer app that brings everything you need to do today into one screen.',
     'lau.l1':'Tasks with reminders, routines, lists and goals with day streaks','lau.l2':'Daily focus, evening summary and a mood journal','lau.l3':'Database tests for every migration and error monitoring',
     'chk.tag':'Website · Educational game','chk.desc':'Web game that teaches people to spot fake news, built solo for a cybersecurity exhibition.',
     'chk.l1':'Investigation missions with clues, warning signs and a verdict','chk.l2':'Daily ranking on Supabase, tested with 80 security checks','chk.l3':'Rumor spread simulator and big-screen mode',
-    'svc.title':'Services','svc.sub':'Hiring and payment through Fiverr, safe for both sides.','svc.from':'from',
-    'svc.app.t':'Full Android app','svc.app.d':'From scratch, with login, database, notifications and a ready APK.',
-    'svc.web.t':'Website and landing page','svc.web.d':'Fast, responsive and hand-coded, with forms or a database if needed.',
-    'svc.supa.t':'Supabase backend','svc.supa.d':'Tables, login and RLS so each user sees only their own data.',
-    'svc.bug.t':'Bug fixing','svc.bug.d':'Crashes, broken screens and build errors in React Native and Expo.',
-    'ct.title':"Let's bring your idea to life?",'ct.sub':'Message me on Fiverr or find me on social media.',
-    'acc.open':'Open','acc.site':'Open website','acc.apk':'Download APK','acc.play':'Play now','acc.soon':'Link coming soon','acc.video':'Watch the app in action'
+    'svc.k':'Services','svc.t':'Pick what you need.','svc.s':'Hover or tap a card to see what is included. Hiring and payment go through Fiverr, safe for both sides.',
+    'svc.from':'from','svc.hint':'Tap or hover','svc.go':'See on Fiverr',
+    'svc':[
+      {k:'app',t:'Full Android app',d:'From scratch, with login, database, notifications and an APK ready to install.',p:'US$ 100',inc:['Screens planned with you','Login and Supabase database','Push notifications','Full source code and APK']},
+      {k:'web',t:'Website and landing page',d:'Fast, responsive and hand-coded, with forms or a database if needed.',p:'US$ 80',inc:['Works on phone and desktop','Contact form','Hosting set up','Link previews on social media']},
+      {k:'supa',t:'Supabase backend',d:'Tables, login and RLS so each user sees only their own data.',p:'US$ 25',inc:['Security review (RLS)','Tables and relations','SQL functions','Commented SQL, ready to run']},
+      {k:'bug',t:'Bug fixing',d:'Crashes, broken screens, build and update errors in React Native and Expo.',p:'US$ 20',inc:['I find the root cause','Fix and test it','Explain what was wrong','Delivery in up to 2 days']}
+    ],
+    'pr.k':'How it works','pr.t':'Simple, from order to delivery.',
+    'pr.1t':'You share the idea','pr.1d':'Message me on Fiverr and we agree on screens, features and deadline before starting.',
+    'pr.2t':'I build and test','pr.2d':'Clean code, every part tested, and you see the progress along the way.',
+    'pr.3t':'You get it ready','pr.3d':'A working app, site or backend, with the full source code and step-by-step notes.',
+    'ct.t':"Let's bring your idea to life?",'ct.s':'Send me a message on Fiverr. I reply fast, in English or Portuguese.','ct.msg':'Send a message',
+    'acc.open':'Open','acc.site':'Open website','acc.apk':'Download APK','acc.play':'Play now','acc.video':'Watch the app in action','acc.soon':'Link coming soon'
   }
 };
 
-const ICON = {
-  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
-  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>',
-  globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
-  film:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>',
+const I = {
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>',
+  globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
   play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
-  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
+  film:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>',
+  chev:'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+  msg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+  app:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>',
+  web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/></svg>',
+  supa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>',
+  bug:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.1-.4-.4-2.1z"/></svg>',
+  linkedin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>',
+  instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+  github:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>'
 };
-const SOCIAL = {
-  fiverr:   {label:'Fiverr',   svg:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>'},
-  linkedin: {label:'LinkedIn', svg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>'},
-  instagram:{label:'Instagram',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'},
-  github:   {label:'GitHub',   svg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>'}
-};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let lang = 'pt';
 try { const s = localStorage.getItem('lang'); if (s === 'en' || s === 'pt') lang = s; else if (!navigator.language.toLowerCase().startsWith('pt')) lang = 'en'; } catch (e) {}
+const t = k => (I18N[lang][k] ?? I18N.pt[k] ?? k);
 
-function t(k){ return I18N[lang][k] || I18N.pt[k] || k; }
-
+function closeMenus(){ document.querySelectorAll('.access.open').forEach(o => { o.classList.remove('open'); o.querySelector('button')?.setAttribute('aria-expanded','false'); }); }
 function buildAccess(){
   document.querySelectorAll('.access').forEach(box => {
-    const p = LINKS.projects[box.dataset.project] || {};
-    const items = [];
-    if (p.play) items.push(`<a href="${p.play}" target="_blank" rel="noopener">${ICON.play}<span>${t('acc.play')}</span></a>`);
-    if (p.site) items.push(`<a href="${p.site}" target="_blank" rel="noopener">${ICON.globe}<span>${t('acc.site')}</span></a>`);
-    if (p.video) items.push(`<a href="${p.video}" data-video="${p.video}">${ICON.film}<span>${t('acc.video')}</span></a>`);
-    if (p.apk)  items.push(`<a href="${p.apk}" rel="noopener">${ICON.down}<span>${t('acc.apk')}</span>${p.apkSize ? `<small>Android · ${p.apkSize}</small>` : ''}</a>`);
-    if (!items.length){ box.innerHTML = `<span class="soon">${t('acc.soon')}</span>`; return; }
-    box.innerHTML = `<button class="btn btn-primary" type="button" aria-expanded="false">${t('acc.open')} ${ICON.chev}</button><div class="menu" role="menu">${items.join('')}</div>`;
+    const p = LINKS.projects[box.dataset.project] || {}, items = [];
+    if (p.play)  items.push(`<a href="${p.play}" target="_blank" rel="noopener">${I.play}<span>${t('acc.play')}</span></a>`);
+    if (p.site)  items.push(`<a href="${p.site}" target="_blank" rel="noopener">${I.globe}<span>${t('acc.site')}</span></a>`);
+    if (p.video) items.push(`<a href="${p.video}" data-video="${p.video}">${I.film}<span>${t('acc.video')}</span></a>`);
+    if (p.apk)   items.push(`<a href="${p.apk}" rel="noopener">${I.down}<span>${t('acc.apk')}</span>${p.apkSize ? `<small>Android · ${p.apkSize}</small>` : ''}</a>`);
+    if (!items.length){ box.innerHTML = `<span class="hint">${t('acc.soon')}</span>`; return; }
+    box.innerHTML = `<button class="btn btn-primary" type="button" aria-expanded="false">${t('acc.open')} ${I.chev}</button><div class="menu" role="menu">${items.join('')}</div>`;
     const btn = box.querySelector('button');
     btn.addEventListener('click', e => {
       e.stopPropagation();
       const open = !box.classList.contains('open');
-      document.querySelectorAll('.access.open').forEach(o => { o.classList.remove('open'); o.querySelector('button').setAttribute('aria-expanded','false'); });
+      closeMenus();
       if (open){ box.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
     });
   });
 }
-const modal = document.getElementById('modal'), mv = document.getElementById('mvideo');
-function closeModal(){ modal.classList.remove('on'); mv.pause(); mv.removeAttribute('src'); mv.load(); }
-document.addEventListener('click', e => {
-  const a = e.target.closest('[data-video]');
-  if (a){ e.preventDefault(); mv.src = a.dataset.video; modal.classList.add('on'); mv.play().catch(() => {}); return; }
-  if (e.target === modal || e.target.classList.contains('x')) closeModal();
-});
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('on')) closeModal(); });
-document.addEventListener('click', () => document.querySelectorAll('.access.open').forEach(o => o.classList.remove('open')));
-document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.access.open').forEach(o => o.classList.remove('open')); });
 
-function buildSocials(){
-  const box = document.getElementById('socials'); box.innerHTML = '';
-  ['fiverr','linkedin','instagram','github'].forEach(k => {
-    if (!LINKS[k]) return;
-    const cls = k === 'fiverr' ? 'btn btn-primary' : 'btn btn-ghost';
-    box.insertAdjacentHTML('beforeend', `<a class="${cls}" href="${LINKS[k]}" target="_blank" rel="noopener">${SOCIAL[k].svg}${SOCIAL[k].label}</a>`);
+function buildServices(){
+  const box = document.getElementById('services');
+  box.innerHTML = t('svc').map((s, i) => `
+    <div class="flip rv ${i ? 'd' + Math.min(i,3) : ''}" tabindex="0">
+      <div class="flip-in">
+        <div class="face front">
+          <div class="ic">${I[s.k]}</div>
+          <h3>${s.t}</h3><p>${s.d}</p>
+          <div class="price">${t('svc.from')}<b>${s.p}</b></div>
+          <div class="hint">↻ ${t('svc.hint')}</div>
+        </div>
+        <div class="face back">
+          <h3>${s.t}</h3>
+          <ul>${s.inc.map(x => `<li>${x}</li>`).join('')}</ul>
+          <a class="btn" href="${LINKS.gigs[s.k] || LINKS.fiverr}" target="_blank" rel="noopener">${t('svc.go')} ${I.arrow}</a>
+        </div>
+      </div>
+    </div>`).join('');
+  box.querySelectorAll('.flip').forEach(f => f.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    if (matchMedia('(hover: none)').matches) f.classList.toggle('on');
+  }));
+  observe(box.querySelectorAll('.rv'));
+}
+
+function buildContact(){
+  document.getElementById('ctaBtns').innerHTML =
+    `<a class="btn btn-dark" href="${LINKS.contact || LINKS.fiverr}" target="_blank" rel="noopener">${I.msg}${t('ct.msg')}</a>` +
+    ['linkedin','instagram','github'].filter(k => LINKS[k]).map(k => `<a class="btn btn-line" href="${LINKS[k]}" target="_blank" rel="noopener" aria-label="${k}">${I[k]}</a>`).join('');
+  document.getElementById('foot').innerHTML = [['fiverr','Fiverr'],['linkedin','LinkedIn'],['instagram','Instagram'],['github','GitHub']]
+    .filter(([k]) => LINKS[k]).map(([k, n]) => `<a href="${LINKS[k]}" target="_blank" rel="noopener">${n}</a>`).join(' · ');
+}
+
+function buildMarquee(){
+  const words = ['React Native','Expo','TypeScript','Supabase','PostgreSQL','Row Level Security','HTML','CSS','JavaScript','EAS','Android','Edge Functions'];
+  const html = words.map(w => `<span>${w}</span>`).join('');
+  document.getElementById('track').innerHTML = html + html;
+}
+
+function buildRing(){
+  const ring = document.getElementById('ring'), n = SCREENS.length;
+  const w = ring.offsetWidth || 220, r = Math.round((w / 2) / Math.tan(Math.PI / n)) + Math.round(w * .3);
+  const col = {g:'var(--g)', p:'var(--pink)', y:'var(--yellow)'};
+  ring.innerHTML = SCREENS.map(([s, c], i) =>
+    `<div class="ph" style="transform:rotateY(${(i * 360 / n).toFixed(2)}deg) translateZ(${r}px);box-shadow:0 0 0 2px ${col[c]}"><img src="assets/screens/${s}.webp" alt="" loading="lazy"></div>`).join('');
+}
+
+let typeTimer;
+function startTyped(){
+  clearTimeout(typeTimer);
+  const el = document.getElementById('typed'), words = t('typed');
+  el.textContent = words[0];
+  if (reduce) return;
+  let w = 0, c = words[0].length, del = true;
+  const tick = () => {
+    if (del){ c--; if (c <= 0){ del = false; w = (w + 1) % words.length; c = 0; } }
+    else { c++; if (c >= words[w].length){ el.textContent = words[w]; del = true; typeTimer = setTimeout(tick, 2200); return; } }
+    el.textContent = words[w].slice(0, c) || '​';
+    typeTimer = setTimeout(tick, del ? 45 : 85);
+  };
+  typeTimer = setTimeout(tick, 2400);
+}
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(countUp);
+  io.unobserve(e.target);
+}), {threshold: .15});
+function observe(list){ list.forEach(el => io.observe(el)); }
+function countUp(el){
+  if (el.dataset.done) return; el.dataset.done = 1;
+  const end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now(), dur = reduce ? 0 : 1400;
+  const step = now => { const k = dur ? Math.min(1, (now - t0) / dur) : 1; el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+function tilt(area, target, max){
+  if (reduce || matchMedia('(hover: none)').matches) return;
+  area.addEventListener('pointermove', e => {
+    const r = area.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    target.style.transform = `rotateY(${(x * max).toFixed(2)}deg) rotateX(${(-y * max).toFixed(2)}deg)`;
   });
+  area.addEventListener('pointerleave', () => target.style.transform = '');
 }
 
 function apply(){
   document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
   document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
-  document.querySelectorAll('[data-i18n-html]').forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
   document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
-  buildAccess(); buildSocials();
+  buildAccess(); buildServices(); buildContact(); startTyped();
 }
-document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
-  lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch (e) {} apply();
-}));
-document.querySelectorAll('.js-fiverr').forEach(a => a.href = LINKS.fiverr);
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch (e) {} apply(); }));
 
-// foto: aparece sozinha quando existir assets/rhuan.jpg
-(function(){
-  const img = new Image();
-  img.onload = () => { const box = document.getElementById('photo'); box.innerHTML = ''; img.alt = 'Foto do Rhuan'; box.appendChild(img); };
-  img.src = LINKS.photo;
-})();
+const modal = document.getElementById('modal'), mv = document.getElementById('mvideo');
+function closeModal(){ modal.classList.remove('on'); mv.pause(); mv.removeAttribute('src'); mv.load(); }
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-video]');
+  if (a){ e.preventDefault(); closeMenus(); mv.src = a.dataset.video; modal.classList.add('on'); mv.play().catch(() => {}); return; }
+  if (e.target === modal || e.target.classList.contains('x')){ closeModal(); return; }
+  if (!e.target.closest('.access')) closeMenus();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ closeMenus(); if (modal.classList.contains('on')) closeModal(); } });
+
+const hdr = document.getElementById('hdr'), totop = document.getElementById('totop');
+addEventListener('scroll', () => { hdr.classList.toggle('scrolled', scrollY > 20); totop.classList.toggle('on', scrollY > 900); }, {passive: true});
+totop.addEventListener('click', e => { e.preventDefault(); scrollTo({top: 0, behavior: 'smooth'}); });
+
+buildMarquee(); buildRing(); apply();
+observe(document.querySelectorAll('.rv:not(.flip), .step'));
+tilt(document.getElementById('stage'), document.getElementById('card3d'), 16);
+document.querySelectorAll('.pimg').forEach(p => tilt(p, p.querySelector('.tilt'), 9));
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(buildRing, 150); });
 document.getElementById('year').textContent = new Date().getFullYear();
-apply();
 </script>
 </body>
 </html>
