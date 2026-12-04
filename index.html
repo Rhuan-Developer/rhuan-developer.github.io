@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhuan · Apps Android, sites e backend com Supabase</title>
+<meta name="description" content="Desenvolvo apps Android com React Native e Expo, sites rápidos e backends seguros com Supabase. Veja meus projetos em uso real.">
+<link rel="canonical" href="https://rhuan-developer.github.io/">
+
+<!-- Prévia de link (WhatsApp, LinkedIn, Instagram, Discord...) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rhuan">
+<meta property="og:url" content="https://rhuan-developer.github.io/">
+<meta property="og:title" content="Rhuan · Apps Android, sites e backend com Supabase">
+<meta property="og:description" content="Apps Android com React Native e Expo, sites rápidos e backends seguros com Supabase. Veja meus projetos em uso real.">
+<meta property="og:image" content="https://rhuan-developer.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rhuan: apps Android, sites e backend com Supabase">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rhuan · Apps Android, sites e backend com Supabase">
+<meta name="twitter:description" content="Apps Android com React Native e Expo, sites rápidos e backends seguros com Supabase.">
+<meta name="twitter:image" content="https://rhuan-developer.github.io/assets/og.jpg">
+<meta name="theme-color" content="#0b1020">
+
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#111829; --card:#151d31; --line:#243150; --text:#eef1f7; --muted:#9aa7c2;
+    --blue:#5aa9ff; --blue-d:#2f7fe0; --green:#2fca72; --pink:#e8679c; --yellow:#ffcc29;
+    --r:18px; --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:-.3px}
+  .logo span{color:var(--blue)}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{color:var(--muted);font-weight:500;font-size:15px}
+  .nav-links a:hover{color:var(--text)}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .lang button{background:none;border:0;color:var(--muted);font:600 13px Inter,sans-serif;padding:6px 12px;cursor:pointer}
+  .lang button.on{background:var(--blue);color:#0b1020}
+
+  /* hero */
+  .hero{padding:88px 0 72px}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+  .eyebrow{color:var(--blue);font-weight:600;font-size:15px;margin-bottom:14px}
+  h1{font-size:clamp(38px,5.4vw,60px);line-height:1.08;letter-spacing:-1.5px;font-weight:800}
+  h1 .hl{color:var(--blue)}
+  .lead{color:var(--muted);font-size:clamp(17px,1.6vw,19px);margin:22px 0 32px;max-width:560px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--blue);color:#0b1020}
+  .btn-primary:hover{background:#7bbcff}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:var(--bg2)}
+  .btn-ghost:hover{border-color:var(--blue)}
+  .btn svg{width:18px;height:18px}
+  .photo{justify-self:center;width:min(320px,70vw);aspect-ratio:1;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;overflow:hidden;position:relative}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  .photo .initial{font-size:120px;font-weight:800;color:var(--blue)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .chip{font-size:13px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--bg2)}
+
+  section{padding:72px 0}
+  .sec-head{margin-bottom:36px}
+  .sec-head h2{font-size:clamp(28px,3.2vw,38px);letter-spacing:-.8px;font-weight:800}
+  .sec-head p{color:var(--muted);margin-top:8px;font-size:17px}
+
+  /* projects */
+  .projects{display:grid;gap:28px}
+  .proj{display:grid;grid-template-columns:1.1fr .9fr;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:visible}
+  .proj:nth-child(even){grid-template-columns:.9fr 1.1fr}
+  .proj:nth-child(even) .proj-img{order:2;border-radius:0 var(--r) var(--r) 0}
+  .proj-img{border-radius:var(--r) 0 0 var(--r);overflow:hidden;background:#0d1326}
+  .proj-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
+  .proj-body{padding:34px 34px 32px;display:flex;flex-direction:column}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;margin-bottom:10px}
+  .proj h3{font-size:28px;letter-spacing:-.5px;font-weight:800}
+  .proj p{color:var(--muted);margin:10px 0 16px}
+  .proj ul{list-style:none;display:grid;gap:7px;margin-bottom:20px}
+  .proj li{color:#c9d2e6;font-size:15px;padding-left:20px;position:relative}
+  .proj li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.5}
+  .stack{font-size:13px;color:var(--muted);margin-bottom:22px}
+  .access{position:relative;margin-top:auto;align-self:flex-start}
+  .menu{position:absolute;left:0;bottom:calc(100% + 8px);min-width:300px;white-space:nowrap;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.45);display:none;z-index:5}
+  .access.open .menu{display:block}
+  .menu a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;font-weight:600;font-size:15px}
+  .menu a:hover{background:var(--card)}
+  .menu a small{margin-left:auto;color:var(--muted);font-weight:500;font-size:12px}
+  .menu svg{width:18px;height:18px;flex:none}
+  .soon{color:var(--muted);font-size:14px;font-weight:500}
+
+  /* services */
+  .services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .svc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column}
+  .svc .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--line);margin-bottom:18px;color:var(--blue)}
+  .svc .ic svg{width:22px;height:22px}
+  .svc h3{font-size:18px;font-weight:700;margin-bottom:8px}
+  .svc p{color:var(--muted);font-size:15px;flex:1}
+  .svc .price{margin-top:18px;font-size:14px;color:var(--muted)}
+  .svc .price b{color:var(--text);font-size:18px}
+
+  /* contact */
+  .contact{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:48px;text-align:center}
+  .contact h2{font-size:clamp(28px,3.2vw,38px);font-weight:800;letter-spacing:-.8px}
+  .contact p{color:var(--muted);margin:10px auto 28px;max-width:520px;font-size:17px}
+  .contact .btns{justify-content:center}
+  .modal{position:fixed;inset:0;background:rgba(5,8,18,.86);display:none;place-items:center;z-index:50;padding:24px}
+  .modal.on{display:grid}
+  .modal video{max-height:86vh;max-width:min(92vw,460px);border-radius:28px;border:2px solid var(--line);background:#000}
+  .modal .x{position:absolute;top:18px;right:22px;background:var(--card);border:1px solid var(--line);color:var(--text);width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer}
+  footer{color:var(--muted);font-size:14px;text-align:center;padding:40px 0 48px}
+
+  @media (max-width:900px){
+    .hero{padding:56px 0 40px}
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .photo{order:-1;width:180px}
+    .photo .initial{font-size:72px}
+    .proj,.proj:nth-child(even){grid-template-columns:1fr}
+    .proj-img,.proj:nth-child(even) .proj-img{order:0;border-radius:var(--r) var(--r) 0 0}
+    .proj-body{padding:24px}
+    .services{grid-template-columns:1fr 1fr}
+    .nav-links a{display:none}
+    .contact{padding:32px 20px}
+  }
+  @media (max-width:560px){ .services{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">Rhuan<span>.</span></a>
+    <nav class="nav-links">
+      <a href="#projetos" data-i18n="nav.projects">Projetos</a>
+      <a href="#servicos" data-i18n="nav.services">Serviços</a>
+      <a href="#contato" data-i18n="nav.contact">Contato</a>
+      <div class="lang" role="group" aria-label="Idioma">
+        <button data-lang="pt" class="on">PT</button>
+        <button data-lang="en">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow" data-i18n="hero.eyebrow">Desenvolvedor mobile e web</p>
+        <h1 data-i18n-html="hero.title">Apps Android, sites e <span class="hl">backends seguros</span> com Supabase.</h1>
+        <p class="lead" data-i18n="hero.lead">Sou o Rhuan. Crio apps do zero com React Native e Expo, sites rápidos feitos à mão e backends com Row Level Security. Meus projetos estão em uso real.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#projetos" data-i18n="hero.cta1">Ver projetos</a>
+          <a class="btn btn-ghost js-fiverr" href="#" target="_blank" rel="noopener" data-i18n="hero.cta2">Contratar no Fiverr</a>
+        </div>
+        <div class="chips">
+          <span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">TypeScript</span>
+          <span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">HTML · CSS · JS</span>
+        </div>
+      </div>
+      <div class="photo" id="photo"><span class="initial">R</span></div>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="proj.title">Projetos</h2>
+        <p data-i18n="proj.sub">Três projetos feitos do zero, todos em uso real.</p>
+      </div>
+      <div class="projects">
+
+        <article class="proj">
+          <div class="proj-img"><img src="assets/financer.jpg" alt="Telas do app FinanceR" width="1600" height="1000" loading="lazy"></div>
+          <div class="proj-body">
+            <span class="tag" style="color:var(--green)" data-i18n="fin.tag">App Android · Finanças</span>
+            <h3>FinanceR</h3>
+            <p data-i18n="fin.desc">App de finanças pessoais com contas, extrato, transferências e empréstimos com seis formas de juros.</p>
+            <ul>
+              <li data-i18n="fin.l1">Empréstimos entre usuários, negociados por proposta e contraproposta</li>
+              <li data-i18n="fin.l2">Regras de dinheiro dentro do banco, com RLS em todas as tabelas</li>
+              <li data-i18n="fin.l3">Notificações push e atualização sem reinstalar</li>
+            </ul>
+            <p class="stack">React Native · Expo · TypeScript · Supabase · EAS</p>
+            <div class="access" data-project="financer"></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-img"><img src="assets/laurex.jpg" alt="Telas do app Laurex" width="1600" height="1000" loading="lazy"></div>
+          <div class="proj-body">
+            <span class="tag" style="color:var(--pink)" data-i18n="lau.tag">App Android · Organização</span>
+            <h3>Laurex</h3>
+            <p data-i18n="lau.desc">App de organização pessoal que junta numa tela só o que a pessoa precisa fazer hoje.</p>
+            <ul>
+              <li data-i18n="lau.l1">Tarefas com lembretes, rotinas, listas e metas com sequência de dias</li>
+              <li data-i18n="lau.l2">Foco do dia, resumo da noite e diário com humor</li>
+              <li data-i18n="lau.l3">Testes de banco em cada migration e monitoramento de erros</li>
+            </ul>
+            <p class="stack">React Native · Expo · TypeScript · Supabase · Sentry</p>
+            <div class="access" data-project="laurex"></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-img"><img src="assets/checa.jpg" alt="Site do jogo Checa Aí no computador e no celular" width="1600" height="1000" loading="lazy"></div>
+          <div class="proj-body">
+            <span class="tag" style="color:var(--yellow)" data-i18n="chk.tag">Site · Jogo educativo</span>
+            <h3>Checa Aí</h3>
+            <p data-i18n="chk.desc">Jogo web que ensina a identificar notícias falsas, feito sozinho para uma mostra de cibersegurança.</p>
+            <ul>
+              <li data-i18n="chk.l1">Missões de investigação com pistas, sinais suspeitos e veredito</li>
+              <li data-i18n="chk.l2">Ranking do dia no Supabase, testado com 80 checagens de segurança</li>
+              <li data-i18n="chk.l3">Simulador de boatos e modo telão para projetor</li>
+            </ul>
+            <p class="stack">HTML · CSS · JavaScript · Supabase · GitHub Pages</p>
+            <div class="access" data-project="checa"></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="svc.title">Serviços</h2>
+        <p data-i18n="svc.sub">Contratação e pagamento pelo Fiverr, com segurança para os dois lados.</p>
+      </div>
+      <div class="services">
+        <a class="svc js-fiverr" href="#" target="_blank" rel="noopener">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+          <h3 data-i18n="svc.app.t">App Android completo</h3>
+          <p data-i18n="svc.app.d">Do zero, com login, banco de dados, notificações e APK pronto.</p>
+          <div class="price"><span data-i18n="svc.from">a partir de</span> <b>US$ 100</b></div>
+        </a>
+        <a class="svc js-fiverr" href="#" target="_blank" rel="noopener">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/></svg></div>
+          <h3 data-i18n="svc.web.t">Site e landing page</h3>
+          <p data-i18n="svc.web.d">Rápido, responsivo e feito à mão, com formulário ou banco se precisar.</p>
+          <div class="price"><span data-i18n="svc.from">a partir de</span> <b>US$ 80</b></div>
+        </a>
+        <a class="svc js-fiverr" href="#" target="_blank" rel="noopener">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+          <h3 data-i18n="svc.supa.t">Backend no Supabase</h3>
+          <p data-i18n="svc.supa.d">Tabelas, login e RLS para cada usuário ver só os próprios dados.</p>
+          <div class="price"><span data-i18n="svc.from">a partir de</span> <b>US$ 25</b></div>
+        </a>
+        <a class="svc js-fiverr" href="#" target="_blank" rel="noopener">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.1-.4-.4-2.1z"/></svg></div>
+          <h3 data-i18n="svc.bug.t">Correção de bugs</h3>
+          <p data-i18n="svc.bug.d">Travamentos, telas quebradas e erros de build em React Native e Expo.</p>
+          <div class="price"><span data-i18n="svc.from">a partir de</span> <b>US$ 20</b></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="wrap">
+      <div class="contact">
+        <h2 data-i18n="ct.title">Vamos tirar sua ideia do papel?</h2>
+        <p data-i18n="ct.sub">Me chame pelo Fiverr ou me encontre nas redes.</p>
+        <div class="btns" id="socials"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Vídeo"><button class="x" aria-label="Fechar">×</button><video id="mvideo" controls playsinline muted></video></div>
+
+<footer><span>© <span id="year">2026</span> Rhuan</span></footer>
+
+<script>
+/* ===== Links: para mudar ou acrescentar, edite só aqui. Link vazio = botão não aparece. ===== */
+const LINKS = {
+  fiverr:    'https://www.fiverr.com/rhuan_david',
+  github:    'https://github.com/Rhuan-Developer',
+  linkedin:  '',
+  instagram: '',
+  photo:     'assets/rhuan.jpg',
+  projects: {
+    financer: { site: 'https://financer-app.expo.app', apk: 'https://github.com/Rhuan-Developer/financer-releases/releases/latest/download/FinanceR.apk', apkSize: '109 MB', video: 'assets/financer-demo.mp4' },
+    laurex:   { video: 'assets/laurex-demo.mp4' },
+    checa:    { play: 'https://rhuan-developer.github.io/checa-ai/' }
+  }
+};
+
+const I18N = {
+  pt: {
+    'nav.projects':'Projetos','nav.services':'Serviços','nav.contact':'Contato',
+    'hero.eyebrow':'Desenvolvedor mobile e web',
+    'hero.title':'Apps Android, sites e <span class="hl">backends seguros</span> com Supabase.',
+    'hero.lead':'Sou o Rhuan. Crio apps do zero com React Native e Expo, sites rápidos feitos à mão e backends com Row Level Security. Meus projetos estão em uso real.',
+    'hero.cta1':'Ver projetos','hero.cta2':'Contratar no Fiverr',
+    'proj.title':'Projetos','proj.sub':'Três projetos feitos do zero, todos em uso real.',
+    'fin.tag':'App Android · Finanças','fin.desc':'App de finanças pessoais com contas, extrato, transferências e empréstimos com seis formas de juros.',
+    'fin.l1':'Empréstimos entre usuários, negociados por proposta e contraproposta','fin.l2':'Regras de dinheiro dentro do banco, com RLS em todas as tabelas','fin.l3':'Notificações push e atualização sem reinstalar',
+    'lau.tag':'App Android · Organização','lau.desc':'App de organização pessoal que junta numa tela só o que a pessoa precisa fazer hoje.',
+    'lau.l1':'Tarefas com lembretes, rotinas, listas e metas com sequência de dias','lau.l2':'Foco do dia, resumo da noite e diário com humor','lau.l3':'Testes de banco em cada migration e monitoramento de erros',
+    'chk.tag':'Site · Jogo educativo','chk.desc':'Jogo web que ensina a identificar notícias falsas, feito sozinho para uma mostra de cibersegurança.',
+    'chk.l1':'Missões de investigação com pistas, sinais suspeitos e veredito','chk.l2':'Ranking do dia no Supabase, testado com 80 checagens de segurança','chk.l3':'Simulador de boatos e modo telão para projetor',
+    'svc.title':'Serviços','svc.sub':'Contratação e pagamento pelo Fiverr, com segurança para os dois lados.','svc.from':'a partir de',
+    'svc.app.t':'App Android completo','svc.app.d':'Do zero, com login, banco de dados, notificações e APK pronto.',
+    'svc.web.t':'Site e landing page','svc.web.d':'Rápido, responsivo e feito à mão, com formulário ou banco se precisar.',
+    'svc.supa.t':'Backend no Supabase','svc.supa.d':'Tabelas, login e RLS para cada usuário ver só os próprios dados.',
+    'svc.bug.t':'Correção de bugs','svc.bug.d':'Travamentos, telas quebradas e erros de build em React Native e Expo.',
+    'ct.title':'Vamos tirar sua ideia do papel?','ct.sub':'Me chame pelo Fiverr ou me encontre nas redes.',
+    'acc.open':'Acessar','acc.site':'Abrir site','acc.apk':'Baixar APK','acc.play':'Jogar agora','acc.soon':'Link em breve','acc.video':'Ver o app funcionando'
+  },
+  en: {
+    'nav.projects':'Projects','nav.services':'Services','nav.contact':'Contact',
+    'hero.eyebrow':'Mobile and web developer',
+    'hero.title':'Android apps, websites and <span class="hl">secure backends</span> with Supabase.',
+    'hero.lead':"I'm Rhuan. I build apps from scratch with React Native and Expo, fast hand-coded websites and backends with Row Level Security. My projects are in real use.",
+    'hero.cta1':'See projects','hero.cta2':'Hire me on Fiverr',
+    'proj.title':'Projects','proj.sub':'Three projects built from scratch, all in real use.',
+    'fin.tag':'Android app · Finance','fin.desc':'Personal finance app with accounts, statements, transfers and loans with six interest models.',
+    'fin.l1':'Peer-to-peer loans, negotiated through offers and counteroffers','fin.l2':'Money rules inside the database, with RLS on every table','fin.l3':'Push notifications and updates without reinstalling',
+    'lau.tag':'Android app · Productivity','lau.desc':'Personal organizer app that brings everything you need to do today into one screen.',
+    'lau.l1':'Tasks with reminders, routines, lists and goals with day streaks','lau.l2':'Daily focus, evening summary and a mood journal','lau.l3':'Database tests for every migration and error monitoring',
+    'chk.tag':'Website · Educational game','chk.desc':'Web game that teaches people to spot fake news, built solo for a cybersecurity exhibition.',
+    'chk.l1':'Investigation missions with clues, warning signs and a verdict','chk.l2':'Daily ranking on Supabase, tested with 80 security checks','chk.l3':'Rumor spread simulator and big-screen mode',
+    'svc.title':'Services','svc.sub':'Hiring and payment through Fiverr, safe for both sides.','svc.from':'from',
+    'svc.app.t':'Full Android app','svc.app.d':'From scratch, with login, database, notifications and a ready APK.',
+    'svc.web.t':'Website and landing page','svc.web.d':'Fast, responsive and hand-coded, with forms or a database if needed.',
+    'svc.supa.t':'Supabase backend','svc.supa.d':'Tables, login and RLS so each user sees only their own data.',
+    'svc.bug.t':'Bug fixing','svc.bug.d':'Crashes, broken screens and build errors in React Native and Expo.',
+    'ct.title':"Let's bring your idea to life?",'ct.sub':'Message me on Fiverr or find me on social media.',
+    'acc.open':'Open','acc.site':'Open website','acc.apk':'Download APK','acc.play':'Play now','acc.soon':'Link coming soon','acc.video':'Watch the app in action'
+  }
+};
+
+const ICON = {
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>',
+  globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+  film:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
+};
+const SOCIAL = {
+  fiverr:   {label:'Fiverr',   svg:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>'},
+  linkedin: {label:'LinkedIn', svg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>'},
+  instagram:{label:'Instagram',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'},
+  github:   {label:'GitHub',   svg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>'}
+};
+
+let lang = 'pt';
+try { const s = localStorage.getItem('lang'); if (s === 'en' || s === 'pt') lang = s; else if (!navigator.language.toLowerCase().startsWith('pt')) lang = 'en'; } catch (e) {}
+
+function t(k){ return I18N[lang][k] || I18N.pt[k] || k; }
+
+function buildAccess(){
+  document.querySelectorAll('.access').forEach(box => {
+    const p = LINKS.projects[box.dataset.project] || {};
+    const items = [];
+    if (p.play) items.push(`<a href="${p.play}" target="_blank" rel="noopener">${ICON.play}<span>${t('acc.play')}</span></a>`);
+    if (p.site) items.push(`<a href="${p.site}" target="_blank" rel="noopener">${ICON.globe}<span>${t('acc.site')}</span></a>`);
+    if (p.video) items.push(`<a href="${p.video}" data-video="${p.video}">${ICON.film}<span>${t('acc.video')}</span></a>`);
+    if (p.apk)  items.push(`<a href="${p.apk}" rel="noopener">${ICON.down}<span>${t('acc.apk')}</span>${p.apkSize ? `<small>Android · ${p.apkSize}</small>` : ''}</a>`);
+    if (!items.length){ box.innerHTML = `<span class="soon">${t('acc.soon')}</span>`; return; }
+    box.innerHTML = `<button class="btn btn-primary" type="button" aria-expanded="false">${t('acc.open')} ${ICON.chev}</button><div class="menu" role="menu">${items.join('')}</div>`;
+    const btn = box.querySelector('button');
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = !box.classList.contains('open');
+      document.querySelectorAll('.access.open').forEach(o => { o.classList.remove('open'); o.querySelector('button').setAttribute('aria-expanded','false'); });
+      if (open){ box.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+    });
+  });
+}
+const modal = document.getElementById('modal'), mv = document.getElementById('mvideo');
+function closeModal(){ modal.classList.remove('on'); mv.pause(); mv.removeAttribute('src'); mv.load(); }
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-video]');
+  if (a){ e.preventDefault(); mv.src = a.dataset.video; modal.classList.add('on'); mv.play().catch(() => {}); return; }
+  if (e.target === modal || e.target.classList.contains('x')) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('on')) closeModal(); });
+document.addEventListener('click', () => document.querySelectorAll('.access.open').forEach(o => o.classList.remove('open')));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.access.open').forEach(o => o.classList.remove('open')); });
+
+function buildSocials(){
+  const box = document.getElementById('socials'); box.innerHTML = '';
+  ['fiverr','linkedin','instagram','github'].forEach(k => {
+    if (!LINKS[k]) return;
+    const cls = k === 'fiverr' ? 'btn btn-primary' : 'btn btn-ghost';
+    box.insertAdjacentHTML('beforeend', `<a class="${cls}" href="${LINKS[k]}" target="_blank" rel="noopener">${SOCIAL[k].svg}${SOCIAL[k].label}</a>`);
+  });
+}
+
+function apply(){
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll('[data-i18n-html]').forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  buildAccess(); buildSocials();
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+  lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch (e) {} apply();
+}));
+document.querySelectorAll('.js-fiverr').forEach(a => a.href = LINKS.fiverr);
+
+// foto: aparece sozinha quando existir assets/rhuan.jpg
+(function(){
+  const img = new Image();
+  img.onload = () => { const box = document.getElementById('photo'); box.innerHTML = ''; img.alt = 'Foto do Rhuan'; box.appendChild(img); };
+  img.src = LINKS.photo;
+})();
+document.getElementById('year').textContent = new Date().getFullYear();
+apply();
+</script>
+</body>
+</html>
