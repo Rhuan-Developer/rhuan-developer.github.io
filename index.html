@@ -200,7 +200,7 @@
 
   .modal{position:fixed;inset:0;background:rgba(3,10,6,.92);display:none;place-items:center;z-index:60;padding:24px}
   .modal.on{display:grid}
-  .modal video{max-height:86vh;max-width:min(92vw,440px);border-radius:30px;border:6px solid #1c2a22;background:#000}
+  .modal video{max-height:88vh;max-width:min(92vw,560px);border-radius:18px;background:#000}
   .modal .x{position:absolute;top:18px;right:22px;background:var(--s2);border:1px solid var(--line2);color:var(--text);width:46px;height:46px;border-radius:50%;font-size:24px;cursor:pointer}
   .totop{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:14px;background:var(--s2);border:1px solid var(--line2);color:var(--g);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s;z-index:25}
   .totop.on{opacity:1;pointer-events:auto} .totop svg{width:22px;height:22px}
@@ -405,8 +405,8 @@ const LINKS = {
     bug:  'https://www.fiverr.com/rhuan_david/fix-bugs-in-your-react-native-or-expo-app'
   },
   projects: {
-    financer: { site: 'https://financer-app.expo.app', video: 'assets/financer-demo.mp4', apk: 'https://github.com/Rhuan-Developer/financer-releases/releases/latest/download/FinanceR.apk', apkSize: '109 MB' },
-    laurex:   { video: 'assets/laurex-demo.mp4' },
+    financer: { site: 'https://financer-app.expo.app', video: {pt: 'assets/financer-demo-pt.mp4', en: 'assets/financer-demo-en.mp4'}, apk: 'https://github.com/Rhuan-Developer/financer-releases/releases/latest/download/FinanceR.apk', apkSize: '109 MB' },
+    laurex:   { video: {pt: 'assets/laurex-demo-pt.mp4', en: 'assets/laurex-demo-en.mp4'} },
     checa:    { play: 'https://rhuan-developer.github.io/checa-ai/' }
   }
 };
@@ -503,7 +503,8 @@ function buildAccess(){
     const p = LINKS.projects[box.dataset.project] || {}, items = [];
     if (p.play)  items.push(`<a href="${p.play}" target="_blank" rel="noopener">${I.play}<span>${t('acc.play')}</span></a>`);
     if (p.site)  items.push(`<a href="${p.site}" target="_blank" rel="noopener">${I.globe}<span>${t('acc.site')}</span></a>`);
-    if (p.video) items.push(`<a href="${p.video}" data-video="${p.video}">${I.film}<span>${t('acc.video')}</span></a>`);
+    const vid = p.video && (typeof p.video === 'string' ? p.video : (p.video[lang] || p.video.pt));
+    if (vid) items.push(`<a href="${vid}" data-video="${vid}">${I.film}<span>${t('acc.video')}</span></a>`);
     if (p.apk)   items.push(`<a href="${p.apk}" rel="noopener">${I.down}<span>${t('acc.apk')}</span>${p.apkSize ? `<small>Android · ${p.apkSize}</small>` : ''}</a>`);
     if (!items.length){ box.innerHTML = `<span class="hint">${t('acc.soon')}</span>`; return; }
     box.innerHTML = `<button class="btn btn-primary" type="button" aria-expanded="false">${t('acc.open')} ${I.chev}</button><div class="menu" role="menu">${items.join('')}</div>`;
