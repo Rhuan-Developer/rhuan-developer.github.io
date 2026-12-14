@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rhuan Dev · Apps Android, sites, APIs e back-end</title>
-<meta name="description" content="Desenvolvo apps Android com React Native e Expo, sites rápidos, APIs e back-ends com banco de dados e segurança. Veja meus projetos em uso real.">
+<title>Rhuan Dev · Apps Android, sites com painel e back-end no Supabase</title>
+<meta name="description" content="Apps Android com React Native e Expo, sites rápidos com painel para você mesmo editar e back-ends no Supabase com segurança. Até 2 meses de suporte depois da entrega.">
 <link rel="canonical" href="https://rhuan-developer.github.io/">
 
 <!-- Prévia de link (WhatsApp, LinkedIn, Instagram, Discord...) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rhuan Dev">
 <meta property="og:url" content="https://rhuan-developer.github.io/">
-<meta property="og:title" content="Rhuan Dev · Apps Android, sites, APIs e back-end">
-<meta property="og:description" content="Apps Android com React Native e Expo, sites rápidos, APIs e back-ends com banco de dados e segurança. Veja meus projetos em uso real.">
+<meta property="og:title" content="Rhuan Dev · Apps Android, sites com painel e back-end no Supabase">
+<meta property="og:description" content="Apps Android, sites com painel para você mesmo editar e back-ends no Supabase. Até 2 meses de suporte depois da entrega.">
 <meta property="og:image" content="https://rhuan-developer.github.io/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,10 +20,10 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rhuan Dev · Apps Android, sites, APIs e back-end">
-<meta name="twitter:description" content="Apps Android com React Native e Expo, sites rápidos, APIs e back-ends.">
+<meta name="twitter:title" content="Rhuan Dev · Apps Android, sites com painel e back-end no Supabase">
+<meta name="twitter:description" content="Apps Android, sites com painel e back-ends no Supabase. Até 2 meses de suporte.">
 <meta name="twitter:image" content="https://rhuan-developer.github.io/assets/og.jpg">
-<meta name="theme-color" content="#1e2321">
+<meta name="theme-color" content="#000000">
 
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -33,7 +33,7 @@
 
 <style>
   :root{
-    --bg:#1e2321; --s1:#252b28; --s2:#2c332f; --s3:#343c37; --line:#3a433e; --line2:#4a554f;
+    --bg:#000000; --s1:#070a08; --s2:#0d120f; --s3:#132019; --line:#15291d; --line2:#1f4a31;
     --text:#f0f2f0; --muted:#a9b3ad; --dim:#7c8781;
     --g:#3ddc84; --g2:#a6f0c6; --g3:#24a862; --lime:#c6f36b; --pink:#ef77a8; --yellow:#ffcc29;
     --r:20px; --max:1180px; --ease:cubic-bezier(.2,.8,.2,1);
@@ -49,10 +49,10 @@
 
   .grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
     background-image:linear-gradient(var(--s1) 1px,transparent 1px),linear-gradient(90deg,var(--s1) 1px,transparent 1px);
-    background-size:64px 64px;opacity:.55}
+    background-size:64px 64px;opacity:.9}
 
   header{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-  header.scrolled{background:rgba(30,35,33,.9);backdrop-filter:blur(12px);border-color:var(--line)}
+  header.scrolled{background:rgba(0,0,0,.86);backdrop-filter:blur(12px);border-color:var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
   .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.3px}
   .logo i{color:var(--text);display:flex;align-items:center;font-style:normal;font-weight:800;font-size:22px;letter-spacing:-.5px;line-height:1}
@@ -120,7 +120,7 @@
   .ring{position:relative;width:220px;height:456px;transform-style:preserve-3d;animation:spin 30s linear infinite}
   .ring-wrap:hover .ring{animation-play-state:paused}
   @keyframes spin{from{transform:rotateX(-6deg) rotateY(0)}to{transform:rotateX(-6deg) rotateY(-360deg)}}
-  .ph{position:absolute;inset:0;border-radius:34px;background:#111413;border:7px solid #151918;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+  .ph{position:absolute;inset:0;border-radius:34px;background:#050706;border:7px solid #0b0f0d;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
   .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
   .ph::after{content:"";position:absolute;top:9px;left:50%;width:12px;height:12px;border-radius:50%;background:#000;transform:translateX(-50%)}
   .ring-floor{position:absolute;bottom:3%;width:min(760px,92%);height:90px;border-radius:50%;border:2px solid var(--line2);transform:rotateX(78deg)}
@@ -158,24 +158,65 @@
   .menu a small{margin-left:auto;color:var(--muted);font-weight:600;font-size:12px}
   .menu svg{width:19px;height:19px;flex:none;color:var(--g)}
 
-  .services{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-  .flip{perspective:1100px;height:400px;cursor:pointer;outline:none}
-  .flip-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s var(--ease)}
-  .flip:hover .flip-in,.flip:focus-within .flip-in,.flip.on .flip-in{transform:rotateY(180deg)}
-  .face{position:absolute;inset:0;border-radius:var(--r);padding:26px;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
-  .front{background:var(--s1)}
-  .back{background:var(--g);color:#10251a;transform:rotateY(180deg);border-color:var(--g)}
-  .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--s3);border:1px solid var(--line2);color:var(--g);margin-bottom:22px}
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+  .svc{background:var(--s1);border:1px solid var(--line2);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:16px;transition:border-color .25s,transform .35s var(--ease)}
+  .svc:hover{border-color:var(--g);transform:translateY(-4px)}
+  .svc-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--s3);border:1px solid var(--line2);color:var(--g)}
   .ic svg{width:26px;height:26px}
-  .front h3{font-size:21px;font-weight:800;letter-spacing:-.4px;margin-bottom:10px}
-  .front p{color:var(--muted);font-size:15px;flex:1}
-  .price{font-size:14px;color:var(--muted);margin-top:16px} .price b{color:var(--text);font-size:24px;font-weight:900;margin-left:6px}
-  .hint{font-size:12px;color:var(--dim);margin-top:10px;font-weight:600}
-  .back h3{font-size:19px;font-weight:900;margin-bottom:14px}
-  .back ul{list-style:none;display:grid;gap:9px;font-size:14.5px;font-weight:600;flex:1;align-content:start}
-  .back li{padding-left:22px;position:relative} .back li::before{content:"✓";position:absolute;left:0;font-weight:900}
-  .back .btn{background:#10251a;color:var(--g);justify-content:center;padding:14px 16px}
-  .back .btn:hover{transform:translateY(-2px)}
+  .from{font-size:13px;color:var(--muted);text-align:right} .from b{display:block;color:var(--text);font-size:22px;font-weight:900;letter-spacing:-.5px}
+  .svc h3{font-size:23px;font-weight:900;letter-spacing:-.5px}
+  .svc-d{color:var(--muted);font-size:15px;margin-top:-8px}
+  .pk{list-style:none;display:grid;gap:10px}
+  .pk li{border:1px solid var(--line);background:var(--s2);border-radius:16px;padding:14px 15px}
+  .pk li:last-child{border-color:var(--line2)}
+  .pk-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .pk-n{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--g)}
+  .pk-h b{font-size:17px;font-weight:900}
+  .pk strong{display:block;font-size:16px;font-weight:800;margin-top:3px}
+  .pk p{color:var(--muted);font-size:14px;margin-top:3px}
+  .pk-m{display:inline-block;font-size:12px;font-weight:700;color:var(--g2);margin-top:8px}
+  .inc{list-style:none;display:grid;gap:7px;font-size:14px;color:#cfe2d6}
+  .inc li{padding-left:22px;position:relative} .inc li::before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:900}
+  .sup{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px;color:var(--g);background:rgba(61,220,132,.08);border:1px solid var(--line2);border-radius:12px;padding:10px 12px}
+  .sup svg{width:18px;height:18px;flex:none}
+  .svc .btn{justify-content:center;margin-top:auto}
+  .svc-note{color:var(--dim);font-size:13px;margin-top:22px;text-align:center}
+
+  .panel-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+  .feat{list-style:none;display:grid;gap:14px;margin:28px 0 30px}
+  .feat li{display:flex;gap:14px;align-items:flex-start}
+  .feat .fi{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;background:var(--s3);border:1px solid var(--line2);color:var(--g)}
+  .feat .fi svg{width:19px;height:19px}
+  .feat b{display:block;font-size:16px} .feat span{color:var(--muted);font-size:15px}
+  .mock{background:var(--s1);border:1px solid var(--line2);border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 1px rgba(61,220,132,.05);perspective:1000px}
+  .mock-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .mock-bar i{width:10px;height:10px;border-radius:50%;background:var(--s3);border:1px solid var(--line2)}
+  .mock-url{margin-left:10px;flex:1;background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--muted)}
+  .mock-url b{color:var(--g);font-weight:700}
+  .mock-tabs{display:flex;gap:8px;padding:16px 16px 4px;flex-wrap:wrap}
+  .mock-tabs span{padding:8px 14px;border-radius:10px;font-weight:700;font-size:14px;color:var(--muted);border:1px solid var(--line)}
+  .mock-tabs span.on{background:var(--g);color:#06140c;border-color:var(--g)}
+  .mock-body{padding:12px 16px 18px;display:grid;gap:10px}
+  .mrow{display:flex;align-items:center;gap:12px;background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+  .mrow .th{width:42px;height:42px;border-radius:10px;flex:none;background:linear-gradient(135deg,var(--s3),#1d3a2a)}
+  .mrow .nm{flex:1;font-weight:700;font-size:15px;min-width:0} .mrow .nm small{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
+  .mrow .pr{font-weight:900;white-space:nowrap} .mrow .pr s{color:var(--dim);font-weight:600;margin-right:7px}
+  .mrow.edit{border-color:var(--g);box-shadow:0 0 0 3px rgba(61,220,132,.14)}
+  .mrow.edit .pr{color:var(--g)}
+  .mock-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px 18px}
+  .mock-foot .ok{display:flex;align-items:center;gap:8px;color:var(--g);font-weight:700;font-size:14px}
+  .mock-foot .ok svg{width:18px;height:18px}
+  .mock-foot .sv{background:var(--g);color:#06140c;font-weight:800;font-size:14px;border-radius:10px;padding:9px 16px}
+
+  .faq{display:grid;gap:12px;max-width:860px}
+  .faq details{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:0 20px;transition:border-color .2s}
+  .faq details[open]{border-color:var(--line2)}
+  .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:800;font-size:17px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--g);font-size:24px;font-weight:700;transition:transform .25s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{color:var(--muted);padding:0 0 18px;font-size:15.5px}
 
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .step{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:30px;position:relative;overflow:hidden}
@@ -199,7 +240,7 @@
   .rv.in{opacity:1;transform:none}
   .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
 
-  .modal{position:fixed;inset:0;background:rgba(14,17,16,.92);display:none;place-items:center;z-index:60;padding:24px}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;place-items:center;z-index:60;padding:24px}
   .modal.on{display:grid}
   .modal video{max-height:88vh;max-width:min(92vw,560px);border-radius:18px;background:#000}
   .modal .x{position:absolute;top:18px;right:22px;background:var(--s2);border:1px solid var(--line2);color:var(--text);width:46px;height:46px;border-radius:50%;font-size:24px;cursor:pointer}
@@ -216,7 +257,8 @@
     .proj,.proj:nth-child(even){grid-template-columns:minmax(0,1fr)}
     .proj:nth-child(even) .pimg{order:0}
     .pbody,.proj:nth-child(even) .pbody{padding:10px 26px 30px}
-    .services{grid-template-columns:1fr 1fr}
+    .services{grid-template-columns:1fr}
+    .panel-grid{grid-template-columns:1fr;gap:36px}
     .steps{grid-template-columns:1fr}
     .cta{grid-template-columns:1fr;padding:44px 26px}
     .cta .btns{justify-content:flex-start}
@@ -224,8 +266,7 @@
     section{padding:80px 0}
   }
   @media (max-width:600px){
-    .services{grid-template-columns:1fr}
-    .flip{height:320px}
+    .mock-tabs span{padding:7px 11px;font-size:13px}
     .ring{width:160px;height:332px}
     .ring-wrap{height:470px}
     .float{font-size:12px;padding:8px 11px}
@@ -247,6 +288,8 @@
     <nav class="nav-links">
       <a href="#projetos" data-i18n="nav.projects">Projetos</a>
       <a href="#servicos" data-i18n="nav.services">Serviços</a>
+      <a href="#painel" data-i18n="nav.panel">Painel</a>
+      <a href="#duvidas" data-i18n="nav.faq">Dúvidas</a>
       <a href="#contato" data-i18n="nav.contact">Contato</a>
       <div class="lang" role="group" aria-label="Idioma">
         <button data-lang="pt" class="on">PT</button>
@@ -262,7 +305,7 @@
       <div>
         <div class="status rv"><b></b><span data-i18n="hero.status">Disponível para novos projetos</span></div>
         <h1 class="rv d1"><span data-i18n="hero.t1">Eu crio</span><br><span class="hl typed" id="typed">apps Android</span><br><span data-i18n="hero.t2">que funcionam de verdade.</span></h1>
-        <p class="lead rv d2" data-i18n="hero.lead">Sou o Rhuan. Desenvolvo apps Android com React Native e Expo, crio sites rápidos e construo APIs e back-ends com banco de dados, login e segurança. Meus projetos estão em uso real.</p>
+        <p class="lead rv d2" data-i18n="hero.lead">Sou o Rhuan. Crio apps Android com React Native e Expo, sites rápidos com painel para você mesmo editar e back-ends no Supabase com login e segurança. Depois da entrega, você tem até 2 meses de suporte.</p>
         <div class="btns rv d3">
           <a class="btn btn-primary" href="#projetos"><span data-i18n="hero.cta1">Ver projetos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
           <a class="btn btn-ghost" href="#servicos" data-i18n="hero.cta2">Ver serviços</a>
@@ -274,7 +317,7 @@
           <div class="plate"></div>
           <img class="me" src="assets/rhuan.webp" alt="Foto do Rhuan" width="1280" height="2607">
           <div class="float f1"><span style="background:#61dafb">⚛</span>React Native</div>
-          <div class="float f2"><span style="background:var(--g)">{ }</span>APIs</div>
+          <div class="float f2"><span style="background:var(--g)">{ }</span>Supabase</div>
           <div class="float f3"><span style="background:var(--lime)">▲</span>Expo</div>
         </div>
       </div>
@@ -357,9 +400,37 @@
       <div class="head rv">
         <div class="kicker" data-i18n="svc.k">Serviços</div>
         <h2 data-i18n="svc.t">Escolha o que você precisa.</h2>
-        <p class="sub" data-i18n="svc.s">Passe o mouse ou toque no cartão para ver o que está incluído. A contratação e o pagamento são pelo Fiverr, com segurança para os dois lados.</p>
+        <p class="sub" data-i18n="svc.s">Os mesmos três pacotes do Fiverr, com prazo e o que vem em cada um. A contratação e o pagamento são pelo Fiverr, com segurança para os dois lados.</p>
       </div>
       <div class="services" id="services"></div>
+      <p class="svc-note" data-i18n="svc.note">Valores em dólar. O Fiverr mostra o preço na sua moeda. Precisa de outra coisa? Me chama antes de pedir.</p>
+    </div>
+  </section>
+
+  <section id="painel">
+    <div class="wrap panel-grid">
+      <div class="rv">
+        <div class="kicker" data-i18n="pn.k">Painel de gerenciamento</div>
+        <h2 data-i18n="pn.t">Seu site, você mesmo edita.</h2>
+        <p class="sub" data-i18n="pn.s">Peça seu site com um painel simples. Você troca textos, fotos e preços sozinho, sem precisar me chamar. Salvou, o site muda na hora.</p>
+        <ul class="feat">
+          <li><div class="fi" id="fi1"></div><div><b data-i18n="pn.f1t">Textos e fotos</b><span data-i18n="pn.f1d">Troque o que quiser, quando quiser, pelo celular ou pelo computador.</span></div></li>
+          <li><div class="fi" id="fi2"></div><div><b data-i18n="pn.f2t">Preços, cardápio ou projetos</b><span data-i18n="pn.f2d">Edite, esconda ou mude a ordem dos itens.</span></div></li>
+          <li><div class="fi" id="fi3"></div><div><b data-i18n="pn.f3t">Só você entra</b><span data-i18n="pn.f3d">Acesso por convite, com seus dados protegidos no seu próprio banco Supabase.</span></div></li>
+          <li><div class="fi" id="fi4"></div><div><b data-i18n="pn.f4t">Até 2 meses de suporte</b><span data-i18n="pn.f4d">Qualquer erro no que eu entreguei, corrijo sem custo.</span></div></li>
+        </ul>
+        <div class="btns" id="panelBtns"></div>
+      </div>
+      <div class="mock rv d1" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><div class="mock-url">meusite.com.br<b>/admin</b></div></div>
+        <div class="mock-tabs"><span data-i18n="mk.tab1">Textos</span><span data-i18n="mk.tab2">Fotos</span><span class="on" data-i18n="mk.tab3">Preços</span></div>
+        <div class="mock-body">
+          <div class="mrow"><div class="th"></div><div class="nm"><span data-i18n="mk.i1">Pizza margherita</span><small data-i18n="mk.c1">Pizzas</small></div><div class="pr">R$ 39,90</div></div>
+          <div class="mrow edit"><div class="th"></div><div class="nm"><span data-i18n="mk.i2">Suco natural</span><small data-i18n="mk.c2">Bebidas · editando</small></div><div class="pr"><s>R$ 9,00</s>R$ 10,00</div></div>
+          <div class="mrow"><div class="th"></div><div class="nm"><span data-i18n="mk.i3">Bolo de pote</span><small data-i18n="mk.c3">Sobremesas</small></div><div class="pr">R$ 12,00</div></div>
+        </div>
+        <div class="mock-foot"><span class="ok" id="mkok"></span><span class="sv" data-i18n="mk.save">Salvar</span></div>
+      </div>
     </div>
   </section>
 
@@ -370,17 +441,27 @@
         <h2 data-i18n="pr.t">Simples, do pedido à entrega.</h2>
       </div>
       <div class="steps">
-        <div class="step rv"><div class="n">01</div><h3 data-i18n="pr.1t">Você conta a ideia</h3><p data-i18n="pr.1d">Me chama no Fiverr e a gente combina telas, funções e prazo antes de começar.</p><div class="bar"></div></div>
+        <div class="step rv"><div class="n">01</div><h3 data-i18n="pr.1t">Você conta a ideia</h3><p data-i18n="pr.1d">Me chama no Fiverr antes de pedir e a gente combina telas, funções e prazo.</p><div class="bar"></div></div>
         <div class="step rv d1"><div class="n">02</div><h3 data-i18n="pr.2t">Eu construo e testo</h3><p data-i18n="pr.2d">Desenvolvo com código limpo, testo cada parte e te mostro o progresso.</p><div class="bar"></div></div>
-        <div class="step rv d2"><div class="n">03</div><h3 data-i18n="pr.3t">Você recebe pronto</h3><p data-i18n="pr.3d">App, site ou backend funcionando, com o código completo e o passo a passo.</p><div class="bar"></div></div>
+        <div class="step rv d2"><div class="n">03</div><h3 data-i18n="pr.3t">Você recebe pronto, com suporte</h3><p data-i18n="pr.3d">App, site ou backend funcionando, com o código completo. Depois, até 2 meses de suporte: qualquer erro no que eu entreguei, corrijo sem custo.</p><div class="bar"></div></div>
       </div>
+    </div>
+  </section>
+
+  <section id="duvidas" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head rv">
+        <div class="kicker" data-i18n="fq.k">Dúvidas</div>
+        <h2 data-i18n="fq.t">Perguntas que sempre chegam.</h2>
+      </div>
+      <div class="faq rv" id="faq"></div>
     </div>
   </section>
 
   <section id="contato" style="padding-top:30px;padding-bottom:0">
     <div class="wrap">
       <div class="cta rv">
-        <div><h2 data-i18n="ct.t">Vamos tirar sua ideia do papel?</h2><p data-i18n="ct.s">Me mande uma mensagem pelo Fiverr. Respondo rápido, em português ou inglês.</p></div>
+        <div><h2 data-i18n="ct.t">Vamos tirar sua ideia do papel?</h2><p data-i18n="ct.s">Me mande uma mensagem pelo Fiverr. Respondo rápido, em português ou inglês, e todo pedido tem até 2 meses de suporte depois da entrega.</p></div>
         <div class="btns" id="ctaBtns"></div>
       </div>
       <footer><span>© <span id="year">2026</span> Rhuan Dev</span><span id="foot"></span></footer>
@@ -402,8 +483,7 @@ const LINKS = {
   gigs: {
     app:  'https://www.fiverr.com/rhuan_david/build-your-android-app-with-react-native-expo-and-supabase',
     web:  'https://www.fiverr.com/rhuan_david/build-a-fast-responsive-website-or-landing-page',
-    supa: 'https://www.fiverr.com/rhuan_david/set-up-or-fix-your-supabase-database-auth-and-rls-security',
-    bug:  'https://www.fiverr.com/rhuan_david/fix-bugs-in-your-react-native-or-expo-app'
+    supa: 'https://www.fiverr.com/rhuan_david/set-up-or-fix-your-supabase-database-auth-and-rls-security'
   },
   projects: {
     financer: { site: 'https://financer-app.expo.app', video: {pt: 'assets/financer-demo-pt.mp4', en: 'assets/financer-demo-en.mp4'}, apk: 'https://github.com/Rhuan-Developer/financer-releases/releases/latest/download/FinanceR.apk', apkSize: '109 MB' },
@@ -415,10 +495,10 @@ const SCREENS = [['fin1','g'],['lau1','p'],['checa','y'],['fin4','g'],['lau3','p
 
 const I18N = {
   pt: {
-    'nav.projects':'Projetos','nav.services':'Serviços','nav.contact':'Contato',
+    'nav.projects':'Projetos','nav.services':'Serviços','nav.panel':'Painel','nav.faq':'Dúvidas','nav.contact':'Contato',
     'hero.status':'Disponível para novos projetos','hero.t1':'Eu crio','hero.t2':'que funcionam de verdade.',
-    'typed':['apps Android','sites rápidos','APIs e back-ends'],
-    'hero.lead':'Sou o Rhuan. Desenvolvo apps Android com React Native e Expo, crio sites rápidos e construo APIs e back-ends com banco de dados, login e segurança. Meus projetos estão em uso real.',
+    'typed':['apps Android','sites com painel','back-ends seguros'],
+    'hero.lead':'Sou o Rhuan. Crio apps Android com React Native e Expo, sites rápidos com painel para você mesmo editar e back-ends no Supabase com login e segurança. Depois da entrega, você tem até 2 meses de suporte.',
     'hero.cta1':'Ver projetos','hero.cta2':'Ver serviços',
     'st.1':'projetos em uso real','st.2':'das tabelas com RLS','st.3':'checagens de segurança no Checa Aí','st.4':'migrations no FinanceR',
     'ring.k':'Telas reais','ring.t':'Nada de tela inventada.','ring.s':'Estas são telas dos meus apps funcionando. Passe o mouse para pausar.',
@@ -429,26 +509,56 @@ const I18N = {
     'lau.l1':'Tarefas com lembretes, rotinas, listas e metas com sequência de dias','lau.l2':'Foco do dia, resumo da noite e diário com humor','lau.l3':'Testes de banco em cada migration e monitoramento de erros',
     'chk.tag':'Site · Jogo educativo','chk.desc':'Jogo web que ensina a identificar notícias falsas, feito sozinho para uma mostra de cibersegurança.',
     'chk.l1':'Missões de investigação com pistas, sinais suspeitos e veredito','chk.l2':'Ranking do dia no Supabase, testado com 80 checagens de segurança','chk.l3':'Simulador de boatos e modo telão para projetor',
-    'svc.k':'Serviços','svc.t':'Escolha o que você precisa.','svc.s':'Passe o mouse ou toque no cartão para ver o que está incluído. A contratação e o pagamento são pelo Fiverr, com segurança para os dois lados.',
-    'svc.from':'a partir de','svc.hint':'Toque ou passe o mouse','svc.go':'Ver no Fiverr',
+    'svc.k':'Serviços','svc.t':'Escolha o que você precisa.','svc.s':'Os mesmos três pacotes do Fiverr, com prazo e o que vem em cada um. A contratação e o pagamento são pelo Fiverr, com segurança para os dois lados.',
+    'svc.from':'a partir de','svc.go':'Ver no Fiverr','sup':'Até 2 meses de suporte',
+    'svc.note':'Valores em dólar. O Fiverr mostra o preço na sua moeda. Precisa de outra coisa? Me chama antes de pedir.',
     'svc':[
-      {k:'app',t:'App Android completo',d:'Do zero, com login, banco de dados, notificações e APK pronto para instalar.',p:'US$ 100',inc:['Telas planejadas com você','Login e banco no Supabase','Notificações push','Código completo e APK']},
-      {k:'web',t:'Site e landing page',d:'Rápido, responsivo e leve, com formulário ou banco de dados se precisar.',p:'US$ 80',inc:['Funciona no celular e no PC','Formulário de contato','Hospedagem configurada','Prévia de link nas redes']},
-      {k:'supa',t:'Backend no Supabase',d:'Tabelas, login e RLS para cada usuário ver só os próprios dados.',p:'US$ 25',inc:['Revisão de segurança (RLS)','Tabelas e relações','Funções SQL','SQL pronto e comentado']},
-      {k:'bug',t:'Correção de bugs',d:'Travamentos, telas quebradas, erros de build e de atualização em React Native e Expo.',p:'US$ 20',inc:['Encontro a causa do erro','Corrijo e testo','Explico o que estava errado','Entrega em até 2 dias']}
+      {k:'web',t:'Site e landing page',d:'Feito do zero em HTML, CSS e JavaScript. Rápido, funciona no celular e no computador e já vai para o ar pronto para compartilhar.',
+       pk:[{n:'Básico',t:'Página de destino',d:'1 página responsiva com até 6 seções e formulário de contato.',m:'3 dias · 1 revisão',p:'US$ 80'},
+           {n:'Padrão',t:'Site pequeno',d:'Até 4 páginas, formulário de contato e hospedagem gratuita configurada.',m:'5 dias · 2 revisões',p:'US$ 150'},
+           {n:'Premium',t:'Site com banco de dados',d:'Até 6 páginas com formulários no Supabase, login ou ranking.',m:'7 dias · 3 revisões',p:'US$ 250'}],
+       inc:['Otimizado para carregar rápido','Ícones das suas redes sociais','Seu domínio: você compra, eu conecto']},
+      {k:'app',t:'App Android',d:'Do zero com React Native, Expo e TypeScript. Você recebe o código completo e um APK pronto para instalar.',
+       pk:[{n:'Básico',t:'App simples',d:'Até 3 telas, sem backend, com APK.',m:'7 dias',p:'US$ 100'},
+           {n:'Padrão',t:'App com backend',d:'Até 8 telas com login e banco de dados no Supabase.',m:'14 dias',p:'US$ 250'},
+           {n:'Premium',t:'App completo',d:'Supabase com RLS, notificações push, atualizações sem reinstalar e APK.',m:'21 dias',p:'US$ 500'}],
+       inc:['Design, ícone e tela de abertura','Código-fonte completo é seu','Publicação na Play Store como extra']},
+      {k:'supa',t:'Banco de dados Supabase',d:'Monto ou conserto o backend do seu app: tabelas, login, RLS e funções SQL. App feito com Lovable, Bolt ou Cursor também.',
+       pk:[{n:'Básico',t:'Revisão de RLS',d:'Reviso e corrijo a segurança de até 5 tabelas.',m:'2 dias · 1 revisão',p:'US$ 25'},
+           {n:'Padrão',t:'Backend novo',d:'Até 6 tabelas, login por e-mail e RLS em cada tabela.',m:'4 dias · 2 revisões',p:'US$ 60'},
+           {n:'Premium',t:'Backend completo',d:'Tabelas, login, RLS, funções SQL e conexão com seu app.',m:'7 dias · 3 revisões',p:'US$ 120'}],
+       inc:['SQL entregue e comentado','Não preciso da sua senha','Cada usuário vê só os próprios dados']}
+    ],
+    'pn.k':'Painel de gerenciamento','pn.t':'Seu site, você mesmo edita.','pn.s':'Peça seu site com um painel simples. Você troca textos, fotos e preços sozinho, sem precisar me chamar. Salvou, o site muda na hora.',
+    'pn.f1t':'Textos e fotos','pn.f1d':'Troque o que quiser, quando quiser, pelo celular ou pelo computador.',
+    'pn.f2t':'Preços, cardápio ou projetos','pn.f2d':'Edite, esconda ou mude a ordem dos itens.',
+    'pn.f3t':'Só você entra','pn.f3d':'Acesso por convite, com seus dados protegidos no seu próprio banco Supabase.',
+    'pn.f4t':'Até 2 meses de suporte','pn.f4d':'Qualquer erro no que eu entreguei, corrijo sem custo.',
+    'pn.cta':'Quero um site com painel','pn.cta2':'Ver o serviço de site',
+    'mk.tab1':'Textos','mk.tab2':'Fotos','mk.tab3':'Preços','mk.i1':'Pizza margherita','mk.c1':'Pizzas','mk.i2':'Suco natural','mk.c2':'Bebidas · editando','mk.i3':'Bolo de pote','mk.c3':'Sobremesas','mk.save':'Salvar','mk.ok':'O site já mudou',
+    'fq.k':'Dúvidas','fq.t':'Perguntas que sempre chegam.',
+    'faq':[
+      ['Tem suporte depois da entrega?','Sim, até 2 meses de suporte grátis: 1 mês no Básico e no Padrão, 2 meses no Premium, ou você adiciona um mês extra. Qualquer erro no que eu entreguei, corrijo sem custo. Funções novas viram um pedido novo.'],
+      ['Posso editar o site sozinho depois?','Sim, se você pedir o site com o painel de gerenciamento. Nele você troca textos, fotos e preços, e o site muda na hora. Me chama antes de pedir para combinarmos o que vai no painel.'],
+      ['Você usa WordPress ou Wix?','Não. Faço o site do zero em HTML, CSS e JavaScript, por isso ele é leve e rápido.'],
+      ['Dá para usar meu próprio domínio?','Sim. Você compra o domínio e eu conecto ao site.'],
+      ['O código fica comigo?','Sim. Em apps e back-ends você recebe o código-fonte completo.'],
+      ['O app funciona no iPhone?','O React Native roda no iOS, mas eu entrego e testo a versão Android.'],
+      ['Você publica o app na Play Store?','Sim, com o extra de publicação. A conta do Google Play precisa ser sua, e você me adiciona como usuário depois que o pedido começa.'],
+      ['Você precisa da minha senha do Supabase?','Não. Você me convida como membro do projeto no Supabase e me remove quando terminarmos.']
     ],
     'pr.k':'Como funciona','pr.t':'Simples, do pedido à entrega.',
-    'pr.1t':'Você conta a ideia','pr.1d':'Me chama no Fiverr e a gente combina telas, funções e prazo antes de começar.',
+    'pr.1t':'Você conta a ideia','pr.1d':'Me chama no Fiverr antes de pedir e a gente combina telas, funções e prazo.',
     'pr.2t':'Eu construo e testo','pr.2d':'Desenvolvo com código limpo, testo cada parte e te mostro o progresso.',
-    'pr.3t':'Você recebe pronto','pr.3d':'App, site ou backend funcionando, com o código completo e o passo a passo.',
-    'ct.t':'Vamos tirar sua ideia do papel?','ct.s':'Me mande uma mensagem pelo Fiverr. Respondo rápido, em português ou inglês.','ct.msg':'Mandar mensagem',
+    'pr.3t':'Você recebe pronto, com suporte','pr.3d':'App, site ou backend funcionando, com o código completo. Depois, até 2 meses de suporte: qualquer erro no que eu entreguei, corrijo sem custo.',
+    'ct.t':'Vamos tirar sua ideia do papel?','ct.s':'Me mande uma mensagem pelo Fiverr. Respondo rápido, em português ou inglês, e todo pedido tem até 2 meses de suporte depois da entrega.','ct.msg':'Mandar mensagem',
     'acc.open':'Acessar','acc.site':'Abrir o site','acc.apk':'Baixar APK','acc.play':'Jogar agora','acc.video':'Ver o app funcionando','acc.soon':'Link em breve'
   },
   en: {
-    'nav.projects':'Projects','nav.services':'Services','nav.contact':'Contact',
+    'nav.projects':'Projects','nav.services':'Services','nav.panel':'Panel','nav.faq':'FAQ','nav.contact':'Contact',
     'hero.status':'Available for new projects','hero.t1':'I build','hero.t2':'that actually work.',
-    'typed':['Android apps','fast websites','APIs and back-ends'],
-    'hero.lead':"I'm Rhuan. I build Android apps with React Native and Expo, fast websites, and APIs and back-ends with databases, login and security. My projects are in real use.",
+    'typed':['Android apps','sites with a panel','secure back-ends'],
+    'hero.lead':"I'm Rhuan. I build Android apps with React Native and Expo, fast websites with a panel you edit yourself, and Supabase back-ends with login and security. After delivery you get up to 2 months of support.",
     'hero.cta1':'See projects','hero.cta2':'See services',
     'st.1':'projects in real use','st.2':'of tables with RLS','st.3':'security checks in Checa Aí','st.4':'migrations in FinanceR',
     'ring.k':'Real screens','ring.t':'No made-up screens.','ring.s':'These are real screens from my apps. Hover to pause.',
@@ -459,19 +569,49 @@ const I18N = {
     'lau.l1':'Tasks with reminders, routines, lists and goals with day streaks','lau.l2':'Daily focus, evening summary and a mood journal','lau.l3':'Database tests for every migration and error monitoring',
     'chk.tag':'Website · Educational game','chk.desc':'Web game that teaches people to spot fake news, built solo for a cybersecurity exhibition.',
     'chk.l1':'Investigation missions with clues, warning signs and a verdict','chk.l2':'Daily ranking on Supabase, tested with 80 security checks','chk.l3':'Rumor spread simulator and big-screen mode',
-    'svc.k':'Services','svc.t':'Pick what you need.','svc.s':'Hover or tap a card to see what is included. Hiring and payment go through Fiverr, safe for both sides.',
-    'svc.from':'from','svc.hint':'Tap or hover','svc.go':'See on Fiverr',
+    'svc.k':'Services','svc.t':'Pick what you need.','svc.s':'The same three packages as on Fiverr, with delivery time and what comes in each. Hiring and payment go through Fiverr, safe for both sides.',
+    'svc.from':'from','svc.go':'See on Fiverr','sup':'Up to 2 months of support',
+    'svc.note':'Prices in US dollars. Fiverr shows them in your currency. Need something else? Message me before ordering.',
     'svc':[
-      {k:'app',t:'Full Android app',d:'From scratch, with login, database, notifications and an APK ready to install.',p:'US$ 100',inc:['Screens planned with you','Login and Supabase database','Push notifications','Full source code and APK']},
-      {k:'web',t:'Website and landing page',d:'Fast, responsive and lightweight, with forms or a database if needed.',p:'US$ 80',inc:['Works on phone and desktop','Contact form','Hosting set up','Link previews on social media']},
-      {k:'supa',t:'Supabase backend',d:'Tables, login and RLS so each user sees only their own data.',p:'US$ 25',inc:['Security review (RLS)','Tables and relations','SQL functions','Commented SQL, ready to run']},
-      {k:'bug',t:'Bug fixing',d:'Crashes, broken screens, build and update errors in React Native and Expo.',p:'US$ 20',inc:['I find the root cause','Fix and test it','Explain what was wrong','Delivery in up to 2 days']}
+      {k:'web',t:'Website and landing page',d:'Built from scratch in HTML, CSS and JavaScript. Fast, works on phone and desktop, and goes live ready to share.',
+       pk:[{n:'Basic',t:'Landing page',d:'1 responsive page with up to 6 sections and a contact form.',m:'3 days · 1 revision',p:'US$ 80'},
+           {n:'Standard',t:'Small website',d:'Up to 4 pages, contact form and free hosting set up.',m:'5 days · 2 revisions',p:'US$ 150'},
+           {n:'Premium',t:'Website with database',d:'Up to 6 pages with Supabase forms, login or a leaderboard.',m:'7 days · 3 revisions',p:'US$ 250'}],
+       inc:['Optimized to load fast','Your social media icons','Your own domain: you buy it, I connect it']},
+      {k:'app',t:'Android app',d:'From scratch with React Native, Expo and TypeScript. You get the full source code and an APK ready to install.',
+       pk:[{n:'Basic',t:'Simple app',d:'Up to 3 screens, no backend, APK included.',m:'7 days',p:'US$ 100'},
+           {n:'Standard',t:'App with backend',d:'Up to 8 screens with login and a Supabase database.',m:'14 days',p:'US$ 250'},
+           {n:'Premium',t:'Complete app',d:'Supabase with RLS, push notifications, over-the-air updates and APK.',m:'21 days',p:'US$ 500'}],
+       inc:['Design, icon and splash screen','The full source code is yours','Play Store publishing as an extra']},
+      {k:'supa',t:'Supabase database',d:'I set up or fix your app backend: tables, login, RLS and SQL functions. Apps built with Lovable, Bolt or Cursor too.',
+       pk:[{n:'Basic',t:'RLS check and fix',d:'I review and fix security on up to 5 tables.',m:'2 days · 1 revision',p:'US$ 25'},
+           {n:'Standard',t:'New backend',d:'Up to 6 tables, email login and RLS on every table.',m:'4 days · 2 revisions',p:'US$ 60'},
+           {n:'Premium',t:'Complete backend',d:'Tables, login, RLS, SQL functions and connection to your app.',m:'7 days · 3 revisions',p:'US$ 120'}],
+       inc:['Commented SQL delivered','I never need your password','Each user sees only their own data']}
+    ],
+    'pn.k':'Management panel','pn.t':'Your website, edited by you.','pn.s':'Order your website with a simple panel. You change texts, photos and prices on your own, without calling me. Save it and the site updates right away.',
+    'pn.f1t':'Texts and photos','pn.f1d':'Change anything, anytime, from your phone or computer.',
+    'pn.f2t':'Prices, menu or projects','pn.f2d':'Edit, hide or reorder your items.',
+    'pn.f3t':'Only you get in','pn.f3d':'Invite-only access, with your data protected in your own Supabase database.',
+    'pn.f4t':'Up to 2 months of support','pn.f4d':'Any bug in what I delivered, I fix at no cost.',
+    'pn.cta':'I want a site with a panel','pn.cta2':'See the website service',
+    'mk.tab1':'Texts','mk.tab2':'Photos','mk.tab3':'Prices','mk.i1':'Margherita pizza','mk.c1':'Pizzas','mk.i2':'Fresh juice','mk.c2':'Drinks · editing','mk.i3':'Cake in a jar','mk.c3':'Desserts','mk.save':'Save','mk.ok':'Site updated',
+    'fq.k':'Questions','fq.t':'Questions I always get.',
+    'faq':[
+      ['Is there support after delivery?','Yes, up to 2 months of free support: 1 month on Basic and Standard, 2 months on Premium, or you can add an extra month. Any bug in what I delivered, I fix at no cost. New features are a new order.'],
+      ['Can I edit the site myself later?','Yes, if you order the site with the management panel. You change texts, photos and prices and the site updates right away. Message me before ordering so we agree on what goes in the panel.'],
+      ['Do you use WordPress or Wix?','No. I build the site from scratch in HTML, CSS and JavaScript, so it stays light and fast.'],
+      ['Can I use my own domain?','Yes. You buy the domain and I connect it to the site.'],
+      ['Do I get the source code?','Yes. For apps and back-ends you get the full source code.'],
+      ['Will the app work on iPhone?','React Native runs on iOS, but I deliver and test the Android version.'],
+      ['Can you publish it on the Play Store?','Yes, with the publishing extra. The Google Play account must be yours, and you add me as a user once the order starts.'],
+      ['Do you need my Supabase password?','No. Invite me as a member of your Supabase project and remove me when we are done.']
     ],
     'pr.k':'How it works','pr.t':'Simple, from order to delivery.',
-    'pr.1t':'You share the idea','pr.1d':'Message me on Fiverr and we agree on screens, features and deadline before starting.',
+    'pr.1t':'You share the idea','pr.1d':'Message me on Fiverr before ordering and we agree on screens, features and deadline.',
     'pr.2t':'I build and test','pr.2d':'Clean code, every part tested, and you see the progress along the way.',
-    'pr.3t':'You get it ready','pr.3d':'A working app, site or backend, with the full source code and step-by-step notes.',
-    'ct.t':"Let's bring your idea to life?",'ct.s':'Send me a message on Fiverr. I reply fast, in English or Portuguese.','ct.msg':'Send a message',
+    'pr.3t':'You get it ready, with support','pr.3d':'A working app, site or backend, with the full source code. Then up to 2 months of support: any bug in what I delivered, I fix at no cost.',
+    'ct.t':"Let's bring your idea to life?",'ct.s':'Send me a message on Fiverr. I reply fast, in English or Portuguese, and every order comes with up to 2 months of support after delivery.','ct.msg':'Send a message',
     'acc.open':'Open','acc.site':'Open website','acc.apk':'Download APK','acc.play':'Play now','acc.video':'Watch the app in action','acc.soon':'Link coming soon'
   }
 };
@@ -487,6 +627,11 @@ const I = {
   app:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>',
   web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/></svg>',
   supa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+  txt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>',
+  list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>',
   bug:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.1-.4-.4-2.1z"/></svg>',
   linkedin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>',
   instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
@@ -522,26 +667,28 @@ function buildAccess(){
 function buildServices(){
   const box = document.getElementById('services');
   box.innerHTML = t('svc').map((s, i) => `
-    <div class="flip rv ${i ? 'd' + Math.min(i,3) : ''}" tabindex="0">
-      <div class="flip-in">
-        <div class="face front">
-          <div class="ic">${I[s.k]}</div>
-          <h3>${s.t}</h3><p>${s.d}</p>
-          <div class="price">${t('svc.from')}<b>${s.p}</b></div>
-          <div class="hint">↻ ${t('svc.hint')}</div>
-        </div>
-        <div class="face back">
-          <h3>${s.t}</h3>
-          <ul>${s.inc.map(x => `<li>${x}</li>`).join('')}</ul>
-          <a class="btn" href="${LINKS.gigs[s.k] || LINKS.fiverr}" target="_blank" rel="noopener">${t('svc.go')} ${I.arrow}</a>
-        </div>
-      </div>
-    </div>`).join('');
-  box.querySelectorAll('.flip').forEach(f => f.addEventListener('click', e => {
-    if (e.target.closest('a')) return;
-    if (matchMedia('(hover: none)').matches) f.classList.toggle('on');
-  }));
+    <article class="svc rv ${i ? 'd' + i : ''}">
+      <div class="svc-top"><div class="ic">${I[s.k]}</div><div class="from">${t('svc.from')}<b>${s.pk[0].p}</b></div></div>
+      <h3>${s.t}</h3><p class="svc-d">${s.d}</p>
+      <ol class="pk">${s.pk.map(p => `<li><div class="pk-h"><span class="pk-n">${p.n}</span><b>${p.p}</b></div><strong>${p.t}</strong><p>${p.d}</p><span class="pk-m">${p.m}</span></li>`).join('')}</ol>
+      <ul class="inc">${s.inc.map(x => `<li>${x}</li>`).join('')}</ul>
+      <div class="sup">${I.shield}${t('sup')}</div>
+      <a class="btn btn-primary" href="${LINKS.gigs[s.k] || LINKS.fiverr}" target="_blank" rel="noopener">${t('svc.go')} ${I.arrow}</a>
+    </article>`).join('');
   observe(box.querySelectorAll('.rv'));
+}
+
+function buildPanel(){
+  ['txt','list','lock','shield'].forEach((k, i) => document.getElementById('fi' + (i + 1)).innerHTML = I[k]);
+  document.getElementById('mkok').innerHTML = I.check + t('mk.ok');
+  document.getElementById('panelBtns').innerHTML =
+    `<a class="btn btn-primary" href="${LINKS.contact || LINKS.fiverr}" target="_blank" rel="noopener">${I.msg}${t('pn.cta')}</a>` +
+    `<a class="btn btn-ghost" href="${LINKS.gigs.web}" target="_blank" rel="noopener">${t('pn.cta2')} ${I.arrow}</a>`;
+}
+
+function buildFaq(){
+  const box = document.getElementById('faq');
+  box.innerHTML = t('faq').map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
 }
 
 function buildContact(){
@@ -609,7 +756,7 @@ function apply(){
   document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
   document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
   document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
-  buildAccess(); buildServices(); buildContact(); startTyped();
+  buildAccess(); buildServices(); buildPanel(); buildFaq(); buildContact(); startTyped();
 }
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch (e) {} apply(); }));
 
@@ -628,7 +775,7 @@ addEventListener('scroll', () => { hdr.classList.toggle('scrolled', scrollY > 20
 totop.addEventListener('click', e => { e.preventDefault(); scrollTo({top: 0, behavior: 'smooth'}); });
 
 buildMarquee(); buildRing(); apply();
-observe(document.querySelectorAll('.rv:not(.flip), .step'));
+observe(document.querySelectorAll('.rv:not(.svc), .step'));
 tilt(document.getElementById('stage'), document.getElementById('card3d'), 16);
 document.querySelectorAll('.pimg').forEach(p => tilt(p, p.querySelector('.tilt'), 9));
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(buildRing, 150); });
