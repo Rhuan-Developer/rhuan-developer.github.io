@@ -1012,12 +1012,21 @@ document.querySelectorAll('.fm form').forEach(f => {
       data[k] = data[k] ? data[k] + ', ' + v : v;
     }
     btn.disabled = true; btn.textContent = 'Enviando...';
+    /* A FormSubmit às vezes demora para responder mesmo depois de enviar o e-mail.
+       Por isso a página espera no máximo 10 segundos e não fica presa em "Enviando...". */
+    const later = (ms, v) => new Promise(res => setTimeout(() => res(v), ms));
     try {
-      const r = await fetch('https://formsubmit.co/ajax/' + LINKS.email, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)});
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) === 'false') throw new Error('falhou');
+      const req = fetch('https://formsubmit.co/ajax/' + LINKS.email, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)})
+        .then(async r => {
+          if (!r.ok) throw new Error('falhou');
+          const j = await Promise.race([r.json().catch(() => ({})), later(3000, {})]);
+          if (String(j.success) === 'false') throw new Error('falhou');
+          return 'ok';
+        });
+      const res = await Promise.race([req, later(10000, 'slow')]);
       f.reset(); syncForm(f);
-      msg.className = 'fm-msg ok'; msg.textContent = f.dataset.ok;
+      msg.className = 'fm-msg ok';
+      msg.textContent = res === 'ok' ? f.dataset.ok : 'Enviado! Se eu não te responder até amanhã, me escreva em ' + LINKS.email + '.';
     } catch (err){
       msg.className = 'fm-msg err'; msg.textContent = 'Não consegui enviar. Me escreva em ' + LINKS.email + '.';
     } finally { btn.disabled = false; btn.textContent = label; }
