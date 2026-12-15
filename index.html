@@ -328,9 +328,16 @@
   .pills span{display:inline-block;padding:9px 14px;border:1px solid var(--line2);border-radius:999px;font-size:14px;font-weight:600;color:var(--muted);background:var(--s2);transition:background .15s,color .15s,border-color .15s}
   .pills input:checked+span{background:var(--g);border-color:var(--g);color:#10251a}
   .pills input:focus-visible+span{outline:2px solid var(--g2);outline-offset:2px}
-  .checks{display:grid;gap:8px}
-  .checks label{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--s2)}
-  .checks input{accent-color:var(--g);width:18px;height:18px;flex:none}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .checks label{display:flex;gap:12px;align-items:center;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;padding:12px 14px;border:1px solid var(--line2);border-radius:14px;background:var(--s2);transition:border-color .15s,background .15s,color .15s}
+  .checks label:hover{border-color:var(--g3)}
+  .checks input{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;margin:0;border:2px solid var(--line2);border-radius:7px;background:var(--bg);display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
+  .checks input::after{content:"";width:6px;height:11px;margin-top:-3px;border:solid #10251a;border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transition:transform .18s var(--ease)}
+  .checks input:checked{background:var(--g);border-color:var(--g)}
+  .checks input:checked::after{transform:rotate(45deg) scale(1)}
+  .checks label:has(input:checked){border-color:var(--g);background:rgba(61,220,132,.08);color:var(--text)}
+  .checks input:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+  @media (max-width:620px){.checks{grid-template-columns:1fr}}
   .fm .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
   .fm [hidden]{display:none!important}
   .fm .btn{justify-content:center}
@@ -572,7 +579,6 @@
             <label><input type="radio" name="Prefere conversar por" value="E-mail" checked><span>E-mail</span></label>
             <label><input type="radio" name="Prefere conversar por" value="Instagram"><span>Instagram</span></label>
             <label><input type="radio" name="Prefere conversar por" value="Messenger"><span>Messenger</span></label>
-            <label><input type="radio" name="Prefere conversar por" value="WhatsApp"><span>WhatsApp</span></label>
           </div></fieldset>
           <label class="f" data-handle hidden><span data-handle-l>Seu @ no Instagram</span><input type="text" name="Perfil" autocomplete="off"></label>
           <fieldset><legend>Serviço</legend><div class="pills">
@@ -609,7 +615,6 @@
             <label><input type="radio" name="Prefere conversar por" value="E-mail" checked><span>E-mail</span></label>
             <label><input type="radio" name="Prefere conversar por" value="Instagram"><span>Instagram</span></label>
             <label><input type="radio" name="Prefere conversar por" value="Messenger"><span>Messenger</span></label>
-            <label><input type="radio" name="Prefere conversar por" value="WhatsApp"><span>WhatsApp</span></label>
           </div></fieldset>
           <label class="f" data-handle hidden><span data-handle-l>Seu @ no Instagram</span><input type="text" name="Perfil" autocomplete="off"></label>
           <label class="f">Assunto*<select name="Assunto" required data-topic>
@@ -965,8 +970,6 @@ function syncForm(f){
   const need = pref === 'Instagram' || pref === 'Messenger';
   hw.hidden = !need; hi.disabled = !need; hi.required = need;
   hw.querySelector('[data-handle-l]').textContent = pref === 'Messenger' ? 'Seu nome ou link do Facebook*' : 'Seu @ no Instagram*';
-  const tel = f.querySelector('[name="Telefone"]'); tel.required = pref === 'WhatsApp';
-  f.querySelector('[data-tel-l]').textContent = pref === 'WhatsApp' ? '(com DDD, para o WhatsApp)*' : '(opcional)';
   const k = f.querySelector('[name="Serviço"]:checked')?.dataset.k;
   f.querySelectorAll('.checks label').forEach(l => {
     const fr = l.dataset.for, show = !fr || fr === k || ((!k || k === 'outro') && fr === 'web');
