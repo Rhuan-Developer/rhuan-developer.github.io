@@ -315,6 +315,7 @@
   .pk-go:hover{background:var(--g);color:#10251a} .pk-go svg{width:14px;height:14px}
   .pkb .pk-go{display:flex;width:max-content}
   .sup-box{display:grid;gap:10px;padding:14px;border:1px solid var(--line2);border-radius:14px;background:rgba(61,220,132,.06)}
+  .sup-tip{margin-top:8px}
   .sup-inc{font-size:14px;color:var(--text);font-weight:600}
   .sup-box .checks{grid-template-columns:1fr}
   .pkb .pk-s{display:block;font-size:12px;font-weight:700;color:var(--g);margin-top:6px}
@@ -623,7 +624,7 @@
               <label><input type="radio" name="Meses de suporte" value="3 meses"><span>3 meses</span></label>
               <label><input type="radio" name="Meses de suporte" value="6 meses"><span>6 meses</span></label>
               <label><input type="radio" name="Meses de suporte" value="Ainda não sei"><span>Ainda não sei</span></label>
-            </div></fieldset>
+            </div><p class="fm-note sup-tip">Cada mês aumenta 10% do valor total do projeto.</p></fieldset>
           </div>
           <fieldset><legend>Quero também</legend><div class="checks">
             <label data-for="web"><input type="checkbox" name="Extras" value="Painel para editar o site" data-panel>Painel para editar o site</label>
@@ -1030,7 +1031,9 @@ function syncForm(f){
     const SUPM = {'Básico': 1, 'Padrão': 1, 'Premium': 2};
     const sb = f.querySelector('[data-sup]'), fixed = SUPM[pk], showSup = !!fixed || custom;
     sb.hidden = !showSup;
-    sb.querySelector('.sup-inc').textContent = fixed ? `O pacote ${pk} já inclui ${fixed} ${fixed > 1 ? 'meses' : 'mês'} de suporte grátis.` : 'Cada mês de suporte custa 10% do valor do projeto.';
+    const inc = sb.querySelector('.sup-inc');
+    inc.textContent = fixed ? `O pacote ${pk} já inclui ${fixed} ${fixed > 1 ? 'meses' : 'mês'} de suporte grátis depois da entrega.` : '';
+    inc.hidden = !fixed;
     const ex = sb.querySelector('[data-sup-extra]'), showEx = !!fixed && fixed < 2;
     if (showEx){
       const base = +String(svc.pk.find(x => x.n === pk).p).replace(/\D/g, ''), extra = 'R$ ' + Math.round(base / 10).toLocaleString('pt-BR');
