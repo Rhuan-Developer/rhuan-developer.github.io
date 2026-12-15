@@ -1030,7 +1030,7 @@ function syncForm(f){
     const SUPM = {'Básico': 1, 'Padrão': 1, 'Premium': 2};
     const sb = f.querySelector('[data-sup]'), fixed = SUPM[pk], showSup = !!fixed || custom;
     sb.hidden = !showSup;
-    sb.querySelector('.sup-inc').textContent = fixed ? `O pacote ${pk} já inclui ${fixed} ${fixed > 1 ? 'meses' : 'mês'} de suporte grátis depois da entrega: qualquer erro no que eu entreguei, corrijo sem custo.` : 'No sob medida, você escolhe quanto tempo de suporte quer. Cada mês extra de suporte custa 10% do valor do projeto e entra no orçamento.';
+    sb.querySelector('.sup-inc').textContent = fixed ? `O pacote ${pk} já inclui ${fixed} ${fixed > 1 ? 'meses' : 'mês'} de suporte grátis.` : 'Cada mês de suporte custa 10% do valor do projeto.';
     const ex = sb.querySelector('[data-sup-extra]'), showEx = !!fixed && fixed < 2;
     if (showEx){
       const base = +String(svc.pk.find(x => x.n === pk).p).replace(/\D/g, ''), extra = 'R$ ' + Math.round(base / 10).toLocaleString('pt-BR');
