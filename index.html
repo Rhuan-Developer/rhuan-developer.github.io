@@ -521,10 +521,10 @@
 
   <section style="padding-bottom:30px">
     <div class="wrap stats">
-      <div class="stat rv"><b data-count="3">0</b><p data-i18n="st.1">projetos em uso real</p></div>
-      <div class="stat rv d1"><b data-count="100" data-suffix="%">0</b><p data-i18n="st.2">das tabelas com RLS</p></div>
-      <div class="stat rv d2"><b data-count="80">0</b><p data-i18n="st.3">checagens de segurança no Checa Aí</p></div>
-      <div class="stat rv d3"><b data-count="27">0</b><p data-i18n="st.4">migrations no FinanceR</p></div>
+      <div class="stat rv"><b data-count="3">3</b><p data-i18n="st.1">projetos em uso real</p></div>
+      <div class="stat rv d1"><b data-count="100" data-suffix="%">100%</b><p data-i18n="st.2">das tabelas com RLS</p></div>
+      <div class="stat rv d2"><b data-count="80">80</b><p data-i18n="st.3">checagens de segurança no Checa Aí</p></div>
+      <div class="stat rv d3"><b data-count="27">27</b><p data-i18n="st.4">migrations no FinanceR</p></div>
     </div>
   </section>
 
@@ -681,7 +681,7 @@
         <div class="btns" id="ctaBtns"></div>
       </div>
       <p class="seo-line" data-i18n="ft.seo">Rhuan Dev é desenvolvedor freelancer no Brasil: criação de sites e landing pages com painel de gerenciamento, apps Android com React Native e back-end no Supabase. Atendo pequenos negócios e empreendedores de todo o Brasil, online.</p>
-      <footer><span>© <span id="year">2026</span> Rhuan Dev</span><span id="foot"></span></footer>
+      <footer><span>© <span id="year">2026</span> Rhuan Dev</span><span id="foot"><a href="mailto:rhuanprogrammer@gmail.com">rhuanprogrammer@gmail.com</a> · <a href="https://www.fiverr.com/rhuan_david" target="_blank" rel="me noopener" aria-label="Fiverr do Rhuan Dev">Fiverr</a> · <a href="https://www.linkedin.com/in/rhuan-dev/" target="_blank" rel="me noopener" aria-label="LinkedIn do Rhuan Dev">LinkedIn</a> · <a href="https://www.instagram.com/rhuan.developer" target="_blank" rel="me noopener" aria-label="Instagram do Rhuan Dev">Instagram</a> · <a href="https://github.com/Rhuan-Developer" target="_blank" rel="me noopener" aria-label="GitHub do Rhuan Dev">GitHub</a></span></footer>
     </div>
   </section>
 </main>
@@ -1049,9 +1049,9 @@ function buildContact(){
     `<a class="btn btn-dark" href="${LINKS.contact || LINKS.fiverr}" target="_blank" rel="noopener">${I.msg}${t('ct.msg')}</a>` +
     (lang === 'pt' ? `<button class="btn btn-dark" type="button" data-contact>${I.mail}${t('ct.me')}</button>`
       : (LINKS.email ? `<a class="btn btn-dark" href="mailto:${LINKS.email}">${I.mail}${t('ct.mail')}</a>` : '')) +
-    ['linkedin','instagram','github'].filter(k => LINKS[k]).map(k => `<a class="btn btn-line" href="${LINKS[k]}" target="_blank" rel="noopener" aria-label="${k}">${I[k]}</a>`).join('');
+    [['linkedin','LinkedIn'],['instagram','Instagram'],['github','GitHub']].filter(([k]) => LINKS[k]).map(([k, n]) => `<a class="btn btn-line" href="${LINKS[k]}" target="_blank" rel="me noopener" aria-label="${n} do Rhuan Dev">${I[k]}</a>`).join('');
   document.getElementById('foot').innerHTML = (LINKS.email ? `<a href="mailto:${LINKS.email}">${LINKS.email}</a> · ` : '') + [['fiverr','Fiverr'],['linkedin','LinkedIn'],['instagram','Instagram'],['github','GitHub']]
-    .filter(([k]) => LINKS[k]).map(([k, n]) => `<a href="${LINKS[k]}" target="_blank" rel="noopener">${n}</a>`).join(' · ');
+    .filter(([k]) => LINKS[k]).map(([k, n]) => `<a href="${LINKS[k]}" target="_blank" rel="me noopener" aria-label="${n} do Rhuan Dev">${n}</a>`).join(' · ');
 }
 
 function buildMarquee(){
@@ -1329,6 +1329,8 @@ addEventListener('scroll', () => { hdr.classList.toggle('scrolled', scrollY > 20
 totop.addEventListener('click', e => { e.preventDefault(); scrollTo({top: 0, behavior: 'smooth'}); });
 
 buildMarquee(); buildRing(); apply();
+/* Contadores: o HTML já traz o número final (para o Google e para quem não roda JS); com JS, voltam a 0 e sobem ao aparecer */
+if (!reduce) document.querySelectorAll('[data-count]').forEach(el => el.textContent = '0' + (el.dataset.suffix || ''));
 observe(document.querySelectorAll('.rv:not(.svc), .step'));
 tilt(document.getElementById('stage'), document.getElementById('card3d'), 16);
 document.querySelectorAll('.pimg').forEach(p => tilt(p, p.querySelector('.tilt'), 9));
