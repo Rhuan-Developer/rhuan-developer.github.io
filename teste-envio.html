@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>teste envio</title>
+<pre id="o">rodando...</pre>
+<script>
+const o = document.getElementById('o'); const log = s => o.textContent += '\n' + s;
+async function run(name, opts){
+  const t0 = performance.now();
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/rhuanprogrammer@gmail.com', opts);
+    const txt = await r.text();
+    log(name + ' | status ' + r.status + ' | ' + Math.round(performance.now()-t0) + 'ms | ' + txt.slice(0,400));
+  } catch(e){ log(name + ' | ERRO ' + e + ' | ' + Math.round(performance.now()-t0) + 'ms'); }
+}
+(async () => {
+  const fd = new FormData(); fd.append('_subject','TESTE 1 (FormData) - pode apagar'); fd.append('Nome','Teste do site'); fd.append('Mensagem','Teste de envio 17/12, pode apagar');
+  await run('FormData', {method:'POST', headers:{'Accept':'application/json'}, body: fd});
+  await run('JSON', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({_subject:'TESTE 2 (JSON) - pode apagar', Nome:'Teste do site', Mensagem:'Teste de envio 17/12, pode apagar'})});
+  log('fim');
+})();
+</script>
