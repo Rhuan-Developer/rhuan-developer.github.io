@@ -1231,10 +1231,10 @@ function mailtoFor(data){
 }
 /* EmailJS: troque os quatro valores abaixo pelos da conta do Rhuan (Account > General e Email Templates) */
 const EMAILJS = {
-  publicKey: 'COLE_A_PUBLIC_KEY',
-  service: 'COLE_O_SERVICE_ID',
-  pedido: 'COLE_O_ID_DO_TEMPLATE_PEDIDO',
-  confirmacao: 'COLE_O_ID_DO_TEMPLATE_CONFIRMACAO'
+  publicKey: 'NxWr-Qr5pJu4erVtG',
+  service: 'service_o62h5zl',
+  pedido: 'template_u6q4zn7',
+  confirmacao: 'template_t09lztd'
 };
 function sendEmailJS(template, params){
   if (Object.values(EMAILJS).some(v => v.startsWith('COLE_'))) return Promise.reject(new Error('EmailJS sem chaves'));
