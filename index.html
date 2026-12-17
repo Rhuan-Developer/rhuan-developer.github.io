@@ -380,6 +380,7 @@
   .fm-note{color:var(--dim);font-size:12px}
   .fm-msg{font-size:14px;font-weight:700} .fm-msg:empty{display:none}
   .fm-msg.ok{color:var(--g)} .fm-msg.err{color:#ff8a8a}
+  .fm-mail{display:inline-block;margin-top:8px;padding:9px 14px;border-radius:12px;background:var(--g);color:#0c2016;font-weight:800;text-decoration:none}
   @media (max-width:620px){.fm{align-items:flex-end;padding:0}.fm-box{border-radius:22px 22px 0 0;max-height:92svh;padding:30px 18px 24px;transform:translateY(100%);opacity:1}.fm.on .fm-box{transform:translateY(var(--drag,0px))}}
 
   /* ===== Leis de UX e animação (19 princípios) ===== */
@@ -1214,13 +1215,33 @@ function resetSend(f){
 }
 /* Regra do pico e fim: a ficha escurece, o símbolo verde sobe, aparece "enviado", e depois volta ao início */
 let doneTimer;
-function showDone(f){
+function showDone(f, wait){
   const box = f.closest('.fm-box');
+  if (wait) box.dataset.wait = 1; else delete box.dataset.wait;
   box.querySelector('.ok-t').textContent = f.dataset.doneT || 'Enviado!';
   box.querySelector('.ok-s').textContent = f.dataset.doneS || '';
   box.scrollTop = 0; box.classList.add('done');
   setTimeout(() => box.querySelector('[data-done-close]').focus({preventScroll: true}), reduce ? 0 : 750);
-  clearTimeout(doneTimer); doneTimer = setTimeout(() => finishDone(box), 3200);
+  clearTimeout(doneTimer); if (!wait) doneTimer = setTimeout(() => finishDone(box), 3200);
+}
+/* Envio recusado: a ficha mostra o aviso e um botão que abre o e-mail da pessoa já com o pedido escrito */
+function mailtoFor(data){
+  const lines = Object.entries(data).filter(([k]) => k[0] !== '_').map(([k, v]) => k + ': ' + v);
+  return 'mailto:' + LINKS.email + '?subject=' + encodeURIComponent(data._subject || 'Contato pelo site') + '&body=' + encodeURIComponent(lines.join('\n'));
+}
+function sendFail(f, data, late){
+  const box = f.closest('.fm-box'), fm = box.closest('.fm');
+  delete box.dataset.wait; clearTimeout(doneTimer);
+  if (late){
+    box.classList.remove('done', 'pre'); delete box.dataset.leaving;
+    for (const [k, v] of Object.entries(data)){ const el = f.elements[k]; if (el && el.type !== 'radio' && el.type !== 'checkbox' && !el.length) el.value = v; }
+    if (!fm.classList.contains('on')){ fm.classList.add('on'); document.body.classList.add('lock'); dockSync(); }
+  }
+  resetSend(f);
+  const msg = f.querySelector('.fm-msg');
+  msg.className = 'fm-msg err';
+  msg.innerHTML = 'Não consegui enviar pelo site agora. <a class="fm-mail" href="' + mailtoFor(data).replace(/"/g, '&quot;') + '">Enviar pelo meu e-mail</a>';
+  box.scrollTop = box.scrollHeight;
 }
 function finishDone(box){
   if (!box.classList.contains('done') || box.dataset.leaving) return;
@@ -1255,23 +1276,24 @@ document.querySelectorAll('.fm form').forEach(f => {
     }
     /* Limiar de Doherty: o botão responde na hora, com o carregando, e não aceita um segundo clique */
     btn.disabled = true; btn.classList.add('sending'); lbl.textContent = 'Enviando...';
-    /* Envia como FormData com só o cabeçalho Accept: assim o navegador não faz a consulta prévia (CORS)
-       antes do envio. Se a FormSubmit demorar a confirmar, depois de 6 segundos a página dá o envio como feito. */
+    /* Envia para a FormSubmit e só dá como enviado quando ela confirma. Se ela demorar mais de 6 segundos,
+       a tela de enviado aparece, mas a página continua esperando a resposta: se a FormSubmit recusar
+       (por exemplo, limite de envios), a ficha volta com o botão para mandar o mesmo pedido por e-mail. */
     const later = (ms, v) => new Promise(res => setTimeout(() => res(v), ms));
-    try {
-      const body = new FormData(); Object.entries(data).forEach(([k, v]) => body.append(k, v));
-      const req = fetch('https://formsubmit.co/ajax/' + LINKS.email, {method: 'POST', headers: {'Accept': 'application/json'}, body})
-        .then(async r => {
-          if (!r.ok) throw new Error('falhou');
-          const j = await Promise.race([r.json().catch(() => ({})), later(3000, {})]);
-          if (String(j.success) === 'false') throw new Error('falhou');
-          return 'ok';
-        });
-      await Promise.race([req, later(6000, 'slow')]);
-      showDone(f);
-    } catch (err){
-      resetSend(f);
-      msg.className = 'fm-msg err'; msg.textContent = 'Não consegui enviar. Me escreva em ' + LINKS.email + '.';
+    const body = new FormData(); Object.entries(data).forEach(([k, v]) => body.append(k, v));
+    const req = fetch('https://formsubmit.co/ajax/' + LINKS.email, {method: 'POST', headers: {'Accept': 'application/json'}, body})
+      .then(async r => {
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || String(j.success) === 'false') throw new Error(j.message || ('HTTP ' + r.status));
+        return 'ok';
+      });
+    const first = await Promise.race([req.then(() => 'ok', () => 'fail'), later(6000, 'slow')]);
+    if (first === 'ok') showDone(f);
+    else if (first === 'fail') sendFail(f, data);
+    else {
+      showDone(f, true);
+      req.then(() => { const b = f.closest('.fm-box'); delete b.dataset.wait; if (b.classList.contains('done')){ clearTimeout(doneTimer); doneTimer = setTimeout(() => finishDone(b), 1500); } },
+               () => sendFail(f, data, true));
     }
   });
 });
