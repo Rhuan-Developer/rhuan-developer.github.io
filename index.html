@@ -682,7 +682,7 @@
         <div class="btns" id="ctaBtns"></div>
       </div>
       <p class="seo-line" data-i18n="ft.seo">Rhuan Dev é desenvolvedor freelancer no Brasil: criação de sites e landing pages com painel de gerenciamento, apps Android com React Native e back-end no Supabase. Atendo pequenos negócios e empreendedores de todo o Brasil, online.</p>
-      <footer><span>© <span id="year">2026</span> Rhuan Dev</span><span id="foot"><a href="mailto:rhuanprogrammer@gmail.com">rhuanprogrammer@gmail.com</a> · <a href="https://www.fiverr.com/rhuan_david" target="_blank" rel="me noopener" aria-label="Fiverr do Rhuan Dev">Fiverr</a> · <a href="https://www.linkedin.com/in/rhuan-dev/" target="_blank" rel="me noopener" aria-label="LinkedIn do Rhuan Dev">LinkedIn</a> · <a href="https://www.instagram.com/rhuan.developer" target="_blank" rel="me noopener" aria-label="Instagram do Rhuan Dev">Instagram</a> · <a href="https://github.com/Rhuan-Developer" target="_blank" rel="me noopener" aria-label="GitHub do Rhuan Dev">GitHub</a></span></footer>
+      <footer><span>© <span id="year">2026</span> Rhuan Dev</span><span id="foot"><a href="mailto:rhuanprogrammer@gmail.com">rhuanprogrammer@gmail.com</a> · <a href="https://www.fiverr.com/rhuan_david" target="_blank" rel="me noopener" aria-label="Fiverr do Rhuan Dev">Fiverr</a> · <a href="https://www.linkedin.com/in/rhuan-dev/" target="_blank" rel="me noopener" aria-label="LinkedIn do Rhuan Dev">LinkedIn</a> · <a href="https://www.instagram.com/rhuan.developer" target="_blank" rel="me noopener" aria-label="Instagram do Rhuan Dev">Instagram</a> · <a href="https://github.com/Rhuan-Developer" target="_blank" rel="me noopener" aria-label="GitHub do Rhuan Dev">GitHub</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a></span></footer>
     </div>
   </section>
 </main>
@@ -1052,7 +1052,8 @@ function buildContact(){
       : (LINKS.email ? `<a class="btn btn-dark" href="mailto:${LINKS.email}">${I.mail}${t('ct.mail')}</a>` : '')) +
     [['linkedin','LinkedIn'],['instagram','Instagram'],['github','GitHub']].filter(([k]) => LINKS[k]).map(([k, n]) => `<a class="btn btn-line" href="${LINKS[k]}" target="_blank" rel="me noopener" aria-label="${n} do Rhuan Dev">${I[k]}</a>`).join('');
   document.getElementById('foot').innerHTML = (LINKS.email ? `<a href="mailto:${LINKS.email}">${LINKS.email}</a> · ` : '') + [['fiverr','Fiverr'],['linkedin','LinkedIn'],['instagram','Instagram'],['github','GitHub']]
-    .filter(([k]) => LINKS[k]).map(([k, n]) => `<a href="${LINKS[k]}" target="_blank" rel="me noopener" aria-label="${n} do Rhuan Dev">${n}</a>`).join(' · ');
+    .filter(([k]) => LINKS[k]).map(([k, n]) => `<a href="${LINKS[k]}" target="_blank" rel="me noopener" aria-label="${n} do Rhuan Dev">${n}</a>`).join(' · ')
+    + (lang === 'en' ? ' · <a href="privacidade.html?lang=en">Privacy</a> · <a href="termos.html?lang=en">Terms</a>' : ' · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a>');
 }
 
 function buildMarquee(){
@@ -1132,7 +1133,7 @@ function apply(){
 }
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch (e) {} apply(); }));
 
-/* ===== Fichas "Me contrate" e "Me contate": chegam no e-mail pelo FormSubmit ===== */
+/* ===== Fichas "Me contrate" e "Me contate": chegam no e-mail pelo EmailJS, com confirmação para quem enviou ===== */
 const SUBS = {
   'Dúvida sobre um serviço': ['Site','App','Supabase','Preço e prazo'],
   'Suporte de um trabalho entregue': ['Erro','Alteração','Painel'],
