@@ -1229,6 +1229,40 @@ function mailtoFor(data){
   const lines = Object.entries(data).filter(([k]) => k[0] !== '_').map(([k, v]) => k + ': ' + v);
   return 'mailto:' + LINKS.email + '?subject=' + encodeURIComponent(data._subject || 'Contato pelo site') + '&body=' + encodeURIComponent(lines.join('\n'));
 }
+/* EmailJS: troque os quatro valores abaixo pelos da conta do Rhuan (Account > General e Email Templates) */
+const EMAILJS = {
+  publicKey: 'COLE_A_PUBLIC_KEY',
+  service: 'COLE_O_SERVICE_ID',
+  pedido: 'COLE_O_ID_DO_TEMPLATE_PEDIDO',
+  confirmacao: 'COLE_O_ID_DO_TEMPLATE_CONFIRMACAO'
+};
+function sendEmailJS(template, params){
+  if (Object.values(EMAILJS).some(v => v.startsWith('COLE_'))) return Promise.reject(new Error('EmailJS sem chaves'));
+  return fetch('https://api.emailjs.com/api/v1.0/email/send', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({service_id: EMAILJS.service, template_id: template, user_id: EMAILJS.publicKey, template_params: params})
+  }).then(async r => { if (!r.ok) throw new Error(await r.text().catch(() => 'HTTP ' + r.status)); return 'ok'; });
+}
+const escHtml = v => String(v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function paramsFor(data){
+  const rows = Object.entries(data).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [k === 'email' ? 'E-mail' : k, v]);
+  return {
+    assunto: (data._subject || 'Contato pelo site') + ' · ' + (data.Nome || ''),
+    nome: data.Nome || '', email: data.email || '',
+    campos: rows.map(([k, v]) => k + ': ' + v).join('\n'),
+    campos_html: '<table cellpadding="6" style="border-collapse:collapse">' + rows.map(([k, v]) =>
+      '<tr><td style="border:1px solid #ddd"><b>' + escHtml(k) + '</b></td><td style="border:1px solid #ddd">' + escHtml(v).replace(/\n/g, '<br>') + '</td></tr>').join('') + '</table>'
+  };
+}
+function confirmFor(f, data){
+  const pedido = f.closest('#fhire') !== null;
+  return {
+    nome: (data.Nome || '').split(' ')[0], email: data.email,
+    titulo: pedido ? 'Recebi seu pedido' : 'Recebi sua mensagem',
+    texto: pedido ? 'Seu pedido chegou certinho.' : 'Sua mensagem chegou certinho.',
+    canal: data['Prefere conversar por'] || 'e-mail'
+  };
+}
 function sendFail(f, data, late){
   const box = f.closest('.fm-box'), fm = box.closest('.fm');
   delete box.dataset.wait; clearTimeout(doneTimer);
@@ -1276,17 +1310,15 @@ document.querySelectorAll('.fm form').forEach(f => {
     }
     /* Limiar de Doherty: o botão responde na hora, com o carregando, e não aceita um segundo clique */
     btn.disabled = true; btn.classList.add('sending'); lbl.textContent = 'Enviando...';
-    /* Envia para a FormSubmit e só dá como enviado quando ela confirma. Se ela demorar mais de 6 segundos,
-       a tela de enviado aparece, mas a página continua esperando a resposta: se a FormSubmit recusar
-       (por exemplo, limite de envios), a ficha volta com o botão para mandar o mesmo pedido por e-mail. */
+    /* Envia pelo EmailJS: o pedido vai para o Rhuan e só dá como enviado quando o EmailJS confirma.
+       Depois, a pessoa recebe um e-mail curto dizendo que o pedido chegou. Se demorar mais de 6 segundos,
+       a tela de enviado aparece e a página continua esperando; se der erro, a ficha volta com o botão
+       para mandar o mesmo pedido por e-mail. */
     const later = (ms, v) => new Promise(res => setTimeout(() => res(v), ms));
-    const body = new FormData(); Object.entries(data).forEach(([k, v]) => body.append(k, v));
-    const req = fetch('https://formsubmit.co/ajax/' + LINKS.email, {method: 'POST', headers: {'Accept': 'application/json'}, body})
-      .then(async r => {
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || String(j.success) === 'false') throw new Error(j.message || ('HTTP ' + r.status));
-        return 'ok';
-      });
+    const req = sendEmailJS(EMAILJS.pedido, paramsFor(data)).then(() => {
+      if (/^\S+@\S+\.\S+$/.test(data.email || '')) sendEmailJS(EMAILJS.confirmacao, confirmFor(f, data)).catch(() => {});
+      return 'ok';
+    });
     const first = await Promise.race([req.then(() => 'ok', () => 'fail'), later(6000, 'slow')]);
     if (first === 'ok') showDone(f);
     else if (first === 'fail') sendFail(f, data);
