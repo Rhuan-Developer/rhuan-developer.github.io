@@ -143,6 +143,7 @@
   .ring-floor{position:absolute;bottom:3%;width:min(760px,92%);height:90px;border-radius:50%;border:2px solid var(--line2);transform:rotateX(78deg)}
   .ring-legend{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:14px;font-weight:600}
   .ring-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+  .fict{color:var(--dim);font-size:12px;font-weight:500;text-align:center;margin:10px 0 0}
 
   .projects{display:grid;grid-template-columns:minmax(0,1fr);gap:34px}
   .proj>*{min-width:0}
@@ -547,6 +548,7 @@
       </div>
       <div class="ring-wrap"><div class="ring" id="ring"></div><div class="ring-floor"></div></div>
       <div class="ring-legend"><span><i style="background:var(--g)"></i>FinanceR</span><span><i style="background:var(--yellow)"></i>Checa Aí</span></div>
+      <p class="fict" data-i18n="fict.ring">Telas do FinanceR com dados fictícios.</p>
     </div>
   </section>
 
@@ -558,7 +560,7 @@
       </div>
       <div class="projects">
         <article class="proj rv">
-          <div class="pimg"><div class="tilt"><img src="assets/financer.webp" alt="Telas do app FinanceR" width="1600" height="1000" loading="lazy"></div></div>
+          <div class="pimg"><div class="tilt"><img src="assets/financer.webp" alt="Telas do app FinanceR" width="1600" height="1000" loading="lazy"></div><p class="fict" data-i18n="fict">Dados fictícios</p></div>
           <div class="pbody">
             <span class="num">01</span>
             <span class="tag" style="background:rgba(61,220,132,.12);color:var(--g)" data-i18n="fin.tag">App Android e site · Finanças</span>
@@ -824,7 +826,7 @@ const LINKS = {
     checa:    { play: 'https://rhuan-developer.github.io/checa-ai/' }
   }
 };
-const SCREENS = [['fin1','g'],['checa','y'],['fin4','g'],['fin2','g'],['fin1','g'],['checa','y'],['fin4','g'],['fin2','g']];
+const SCREENS = [['fin1','g'],['checa','y'],['fin2','g'],['fin1','g'],['checa','y'],['fin2','g']];
 
 const I18N = {
   pt: {
@@ -834,7 +836,7 @@ const I18N = {
     'hero.lead':'Sou o Rhuan, de Arinos (MG). Crio apps Android com React Native e Expo, sites rápidos com painel para você mesmo editar e back-ends no Supabase com login e segurança. Depois da entrega, você tem até 2 meses de suporte.',
     'hero.cta1':'Ver projetos','hero.cta2':'Ver serviços','hero.hire':'Me contrate','hero.fiverr':'Ver na Fiverr','hero.more':'Ver serviços ↓',
     'st.1':'projetos em uso real','st.2':'das tabelas com RLS','st.3':'checagens de segurança no Checa Aí','st.4':'migrations no FinanceR',
-    'ring.k':'Telas reais','ring.t':'Nada de tela inventada.','ring.s':'Estas são telas dos meus apps funcionando.',
+    'ring.k':'Telas reais','ring.t':'Nada de tela inventada.','ring.s':'Estas são telas dos meus apps funcionando.','fict.ring':'Telas do FinanceR com dados fictícios.','fict':'Dados fictícios',
     'proj.k':'Projetos','proj.t':'Feitos do zero. Em uso real.','proj.s':'Clique em Acessar para abrir o site, ver o vídeo ou baixar o app.',
     'fin.tag':'App Android e site · Finanças','fin.desc':'App de finanças pessoais com contas, extrato, transferências e empréstimos com seis formas de juros.',
     'fin.l1':'Empréstimos entre usuários, negociados por proposta e contraproposta','fin.l2':'Regras de dinheiro dentro do banco, com RLS em todas as tabelas','fin.l3':'Notificações push e atualização sem reinstalar',
@@ -899,7 +901,7 @@ const I18N = {
     'hero.lead':"I'm Rhuan. I build Android apps with React Native and Expo, fast websites with a panel you edit yourself, and Supabase back-ends with login and security. After delivery you get up to 2 months of support.",
     'hero.cta1':'See projects','hero.cta2':'See services',
     'st.1':'projects in real use','st.2':'of tables with RLS','st.3':'security checks in Checa Aí','st.4':'migrations in FinanceR',
-    'ring.k':'Real screens','ring.t':'No made-up screens.','ring.s':'These are real screens from my apps.',
+    'ring.k':'Real screens','ring.t':'No made-up screens.','ring.s':'These are real screens from my apps.','fict.ring':'FinanceR screens show fictional data.','fict':'Fictional data',
     'proj.k':'Projects','proj.t':'Built from scratch. In real use.','proj.s':'Click Open to visit the site, watch the video or download the app.',
     'fin.tag':'Android app and website · Finance','fin.desc':'Personal finance app with accounts, statements, transfers and loans with six interest models.',
     'fin.l1':'Peer-to-peer loans, negotiated through offers and counteroffers','fin.l2':'Money rules inside the database, with RLS on every table','fin.l3':'Push notifications and updates without reinstalling',
