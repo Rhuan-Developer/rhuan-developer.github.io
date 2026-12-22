@@ -531,7 +531,7 @@
 
   <section style="padding-bottom:30px">
     <div class="wrap stats">
-      <div class="stat rv"><b data-count="3">3</b><p data-i18n="st.1">projetos em uso real</p></div>
+      <div class="stat rv"><b data-count="2">2</b><p data-i18n="st.1">projetos em uso real</p></div>
       <div class="stat rv d1"><b data-count="100" data-suffix="%">100%</b><p data-i18n="st.2">das tabelas com RLS</p></div>
       <div class="stat rv d2"><b data-count="80">80</b><p data-i18n="st.3">checagens de segurança no Checa Aí</p></div>
       <div class="stat rv d3"><b data-count="27">27</b><p data-i18n="st.4">migrations no FinanceR</p></div>
@@ -546,7 +546,7 @@
         <p class="sub" style="margin-inline:auto" data-i18n="ring.s">Estas são telas dos meus apps funcionando.</p>
       </div>
       <div class="ring-wrap"><div class="ring" id="ring"></div><div class="ring-floor"></div></div>
-      <div class="ring-legend"><span><i style="background:var(--g)"></i>FinanceR</span><span><i style="background:var(--pink)"></i>Laurex</span><span><i style="background:var(--yellow)"></i>Checa Aí</span></div>
+      <div class="ring-legend"><span><i style="background:var(--g)"></i>FinanceR</span><span><i style="background:var(--yellow)"></i>Checa Aí</span></div>
     </div>
   </section>
 
@@ -570,21 +570,9 @@
           </div>
         </article>
         <article class="proj rv">
-          <div class="pimg"><div class="tilt"><img src="assets/laurex.webp" alt="Telas do app Laurex" width="1600" height="1000" loading="lazy"></div></div>
-          <div class="pbody">
-            <span class="num">02</span>
-            <span class="tag" style="background:rgba(239,119,168,.12);color:var(--pink)" data-i18n="lau.tag">App Android · Organização</span>
-            <h3>Laurex</h3>
-            <p data-i18n="lau.desc">App de organização pessoal que junta numa tela só o que a pessoa precisa fazer hoje.</p>
-            <ul><li data-i18n="lau.l1">Tarefas com lembretes, rotinas, listas e metas com sequência de dias</li><li data-i18n="lau.l2">Foco do dia, resumo da noite e diário com humor</li><li data-i18n="lau.l3">Testes de banco em cada migration e monitoramento de erros</li></ul>
-            <div class="stack"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Supabase</span><span>Sentry</span></div>
-            <div class="access" data-project="laurex"></div>
-          </div>
-        </article>
-        <article class="proj rv">
           <div class="pimg"><div class="tilt"><img src="assets/checa.webp" alt="Site do jogo Checa Aí no computador e no celular" width="1600" height="1000" loading="lazy"></div></div>
           <div class="pbody">
-            <span class="num">03</span>
+            <span class="num">02</span>
             <span class="tag" style="background:rgba(255,204,41,.12);color:var(--yellow)" data-i18n="chk.tag">Site · Jogo educativo</span>
             <h3>Checa Aí</h3>
             <p data-i18n="chk.desc">Jogo web que ensina a identificar notícias falsas, feito sozinho para uma mostra de cibersegurança.</p>
@@ -833,11 +821,10 @@ const LINKS = {
   },
   projects: {
     financer: { site: 'https://financer-app.expo.app', video: {pt: 'assets/financer-demo-pt.mp4', en: 'assets/financer-demo-en.mp4'}, apk: 'https://github.com/Rhuan-Developer/financer-releases/releases/latest/download/FinanceR.apk', apkSize: '109 MB' },
-    laurex:   { video: {pt: 'assets/laurex-demo-pt.mp4', en: 'assets/laurex-demo-en.mp4'} },
     checa:    { play: 'https://rhuan-developer.github.io/checa-ai/' }
   }
 };
-const SCREENS = [['fin1','g'],['lau1','p'],['checa','y'],['fin4','g'],['lau3','p'],['fin2','g'],['lau4','p']];
+const SCREENS = [['fin1','g'],['checa','y'],['fin4','g'],['fin2','g']];
 
 const I18N = {
   pt: {
@@ -851,8 +838,6 @@ const I18N = {
     'proj.k':'Projetos','proj.t':'Feitos do zero. Em uso real.','proj.s':'Clique em Acessar para abrir o site, ver o vídeo ou baixar o app.',
     'fin.tag':'App Android e site · Finanças','fin.desc':'App de finanças pessoais com contas, extrato, transferências e empréstimos com seis formas de juros.',
     'fin.l1':'Empréstimos entre usuários, negociados por proposta e contraproposta','fin.l2':'Regras de dinheiro dentro do banco, com RLS em todas as tabelas','fin.l3':'Notificações push e atualização sem reinstalar',
-    'lau.tag':'App Android · Organização','lau.desc':'App de organização pessoal que junta numa tela só o que a pessoa precisa fazer hoje.',
-    'lau.l1':'Tarefas com lembretes, rotinas, listas e metas com sequência de dias','lau.l2':'Foco do dia, resumo da noite e diário com humor','lau.l3':'Testes de banco em cada migration e monitoramento de erros',
     'chk.tag':'Site · Jogo educativo','chk.desc':'Jogo web que ensina a identificar notícias falsas, feito sozinho para uma mostra de cibersegurança.',
     'chk.l1':'Missões de investigação com pistas, sinais suspeitos e veredito','chk.l2':'Ranking do dia no Supabase, testado com 80 checagens de segurança','chk.l3':'Simulador de boatos e modo telão para projetor',
     'svc.k':'Serviços','svc.t':'Escolha o que você precisa.','svc.s':'Três pacotes por serviço. Feche comigo pelo site, em reais, ou pela Fiverr, em dólar.',
@@ -918,8 +903,6 @@ const I18N = {
     'proj.k':'Projects','proj.t':'Built from scratch. In real use.','proj.s':'Click Open to visit the site, watch the video or download the app.',
     'fin.tag':'Android app and website · Finance','fin.desc':'Personal finance app with accounts, statements, transfers and loans with six interest models.',
     'fin.l1':'Peer-to-peer loans, negotiated through offers and counteroffers','fin.l2':'Money rules inside the database, with RLS on every table','fin.l3':'Push notifications and updates without reinstalling',
-    'lau.tag':'Android app · Productivity','lau.desc':'Personal organizer app that brings everything you need to do today into one screen.',
-    'lau.l1':'Tasks with reminders, routines, lists and goals with day streaks','lau.l2':'Daily focus, evening summary and a mood journal','lau.l3':'Database tests for every migration and error monitoring',
     'chk.tag':'Website · Educational game','chk.desc':'Web game that teaches people to spot fake news, built solo for a cybersecurity exhibition.',
     'chk.l1':'Investigation missions with clues, warning signs and a verdict','chk.l2':'Daily ranking on Supabase, tested with 80 security checks','chk.l3':'Rumor spread simulator and big-screen mode',
     'svc.k':'Services','svc.t':'Pick what you need.','svc.s':'The same three packages as on Fiverr, with delivery time and what comes in each. Hiring and payment go through Fiverr, safe for both sides.',
